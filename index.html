@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Paraphrasing Master — Cambridge Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1c1917;--ink2:#57534e;--ink3:#a8a29e;--ink4:#d6d3d1;
+  --bg:#faf9f7;--surface:#ffffff;--surface2:#f5f4f1;--surface3:#eceae5;
+  --accent:#166534;--accent2:#15803d;--accent-bg:#f0fdf4;--accent-border:#86efac;
+  --blue:#1e40af;--blue-bg:#eff6ff;--blue-border:#93c5fd;
+  --purple:#6d28d9;--purple-bg:#f5f3ff;--purple-border:#c4b5fd;
+  --amber:#92400e;--amber-bg:#fffbeb;--amber-border:#fcd34d;
+  --red:#991b1b;--red-bg:#fef2f2;--red-border:#fca5a5;
+  --teal:#0f766e;--teal-bg:#f0fdfa;--teal-border:#99f6e4;
+  --border:#e7e5e4;--border2:#d6d3d1;
+  --radius:12px;--radius-lg:18px;
+  --shadow:0 1px 12px rgba(0,0,0,.06),0 4px 20px rgba(0,0,0,.04);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── TOP NAV ── */
+.topnav{
+  position:sticky;top:0;z-index:200;
+  background:var(--ink);height:54px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;gap:12px;
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:16px;color:#fff;letter-spacing:.01em;cursor:pointer;white-space:nowrap;}
+.nav-logo span{color:#6ee7b7;}
+.nav-links{display:flex;gap:4px;}
+.nav-link{
+  font-size:12px;font-weight:500;padding:6px 12px;border-radius:8px;
+  color:#d4d4d4;cursor:pointer;transition:background .15s,color .15s;
+  border:none;background:transparent;white-space:nowrap;
+}
+.nav-link:hover{background:rgba(255,255,255,.1);color:#fff;}
+.nav-link.active-nav{background:rgba(110,231,183,.15);color:#6ee7b7;}
+.nav-link.results-indicator{position:relative;}
+.nav-link.results-indicator .badge{
+  position:absolute;top:-3px;right:-3px;
+  width:7px;height:7px;border-radius:50%;background:#6ee7b7;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.fade-up{animation:fadeUp .4s ease both;}
+.fade-in{animation:fadeIn .3s ease both;}
+
+/* ══════════════════════════════════════════
+   HOME PAGE
+══════════════════════════════════════════ */
+#page-home{background:var(--bg);}
+.home-hero{
+  max-width:900px;margin:0 auto;padding:56px 24px 40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+}
+@media(max-width:680px){.home-hero{grid-template-columns:1fr;gap:32px;padding:40px 20px 28px;}}
+.hero-left{}
+.hero-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:14px;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4.5vw,48px);line-height:1.15;color:var(--ink);margin-bottom:16px;}
+.hero-title em{font-style:italic;color:var(--accent);}
+.hero-desc{font-size:15px;color:var(--ink2);line-height:1.75;margin-bottom:28px;}
+.hero-stats{display:flex;gap:20px;flex-wrap:wrap;}
+.hstat{text-align:center;}
+.hstat .hn{font-family:'Playfair Display',serif;font-size:28px;color:var(--accent);font-weight:700;}
+.hstat .hl{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+.hero-right{}
+
+/* Section cards on home */
+.section-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:14px;
+  cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;
+  box-shadow:var(--shadow);
+}
+.section-card:hover{transform:translateY(-3px);box-shadow:0 6px 30px rgba(0,0,0,.1);border-color:var(--border2);}
+.sc-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+.sc-icon{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.sc-text .sc-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);font-weight:600;}
+.sc-text .sc-sub{font-size:12px;color:var(--ink3);margin-top:3px;}
+.sc-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.sc-tag{font-size:11px;padding:3px 10px;border-radius:100px;font-weight:500;}
+.sc-arrow{margin-left:auto;color:var(--ink3);font-size:18px;align-self:center;}
+
+/* ── SECTION DIVIDER ── */
+.section-divider{max-width:900px;margin:0 auto;padding:0 24px 48px;}
+.sd-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:6px;}
+.sd-sub{font-size:13px;color:var(--ink3);margin-bottom:20px;}
+
+/* ══════════════════════════════════════════
+   CAMBRIDGE CATEGORY PAGE
+══════════════════════════════════════════ */
+#page-cambridge{background:var(--bg);}
+.cat-page-wrap{max-width:900px;margin:0 auto;padding:40px 24px 80px;}
+.page-header{margin-bottom:32px;}
+.page-header .ph-back{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;color:var(--ink3);cursor:pointer;margin-bottom:16px;
+  transition:color .15s;border:none;background:none;padding:0;
+}
+.page-header .ph-back:hover{color:var(--ink);}
+.page-header h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);color:var(--ink);margin-bottom:8px;}
+.page-header p{font-size:14px;color:var(--ink2);line-height:1.65;}
+
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.cat-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.11);}
+.cat-card .cc-stripe{position:absolute;top:0;left:0;right:0;height:4px;}
+.cc-num{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.cc-name{font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);margin-bottom:6px;line-height:1.35;}
+.cc-desc{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:16px;}
+.cc-footer{display:flex;align-items:center;justify-content:space-between;}
+.cc-qcount{font-size:12px;color:var(--ink3);}
+.cc-status{font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;}
+.cc-status.done{background:var(--accent-bg);color:var(--accent);}
+.cc-status.partial{background:var(--amber-bg);color:var(--amber);}
+.cc-status.notdone{background:var(--surface2);color:var(--ink3);}
+
+/* ══════════════════════════════════════════
+   QUIZ PAGE
+══════════════════════════════════════════ */
+#page-quiz{background:var(--bg);}
+.quiz-topbar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.qtb-info{flex:1;}
+.qtb-cat{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.qtb-progress-row{display:flex;align-items:center;gap:10px;}
+.qtb-track{flex:1;max-width:200px;height:4px;background:var(--surface3);border-radius:10px;overflow:hidden;}
+.qtb-fill{height:100%;border-radius:10px;transition:width .4s ease;background:var(--accent);}
+.qtb-nums{font-size:12px;color:var(--ink3);}
+.qtb-score-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:6px 14px;font-size:13px;color:var(--ink);font-weight:500;
+}
+.qtb-score-box b{color:var(--accent);}
+
+.quiz-body{max-width:760px;margin:0 auto;padding:28px 24px 80px;}
+
+.q-meta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.q-num-label{font-size:12px;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase;}
+.q-type-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;}
+
+.q-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:28px 32px;
+  box-shadow:var(--shadow);margin-bottom:20px;
+  animation:fadeUp .35s ease;
+}
+.q-card-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;}
+.q-statement{
+  font-family:'Playfair Display',serif;font-size:19px;line-height:1.65;color:var(--ink);
+  padding:18px 20px;background:var(--surface2);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+}
+.q-instruction{margin-top:16px;font-size:13px;color:var(--ink2);line-height:1.5;}
+.q-instruction strong{color:var(--accent);font-weight:600;}
+
+/* Options */
+.opts-list{display:flex;flex-direction:column;gap:9px;}
+.opt-btn{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:10px;padding:14px 16px;
+  cursor:pointer;text-align:left;width:100%;
+  font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;color:var(--ink);
+  transition:border-color .12s,background .12s,transform .1s;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-bg);transform:translateX(3px);}
+.opt-letter{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  background:var(--surface2);border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;color:var(--ink2);transition:all .12s;margin-top:1px;
+}
+.opt-check{margin-left:auto;flex-shrink:0;font-size:14px;align-self:center;opacity:0;transition:opacity .15s;}
+.opt-btn.selected{border-color:var(--accent);background:var(--accent-bg);}
+.opt-btn.selected .opt-letter{background:var(--accent);border-color:var(--accent);color:#fff;}
+.opt-btn.selected .opt-check{opacity:1;color:var(--accent);}
+.opt-btn.correct{background:#f0fdf4;border-color:#16a34a;}
+.opt-btn.correct .opt-letter{background:#16a34a;border-color:#16a34a;color:#fff;}
+.opt-btn.correct .opt-check{opacity:1;color:#16a34a;}
+.opt-btn.wrong{background:var(--red-bg);border-color:#dc2626;}
+.opt-btn.wrong .opt-letter{background:#dc2626;border-color:#dc2626;color:#fff;}
+.opt-btn.wrong .opt-check{opacity:1;color:#dc2626;}
+.opt-btn.reveal{background:#f0fdf4;border-color:#16a34a;opacity:.6;}
+.opt-btn.reveal .opt-letter{background:#16a34a;border-color:#16a34a;color:#fff;}
+.opt-btn.reveal .opt-check{opacity:1;color:#16a34a;}
+.opt-btn:disabled{cursor:default;}
+
+.sel-note{font-size:12px;color:var(--ink3);margin-top:10px;text-align:center;font-style:italic;}
+
+/* Feedback */
+.feedback-box{
+  margin-top:16px;padding:15px 18px;border-radius:10px;
+  font-size:13.5px;line-height:1.7;display:none;
+}
+.feedback-box.show{display:block;animation:fadeIn .25s ease;}
+.feedback-box.correct{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}
+.feedback-box.partial{background:var(--amber-bg);color:#78350f;border:1px solid #fcd34d;}
+.feedback-box.wrong{background:var(--red-bg);color:#7f1d1d;border:1px solid #fca5a5;}
+.feedback-box strong{font-weight:600;}
+
+.btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.btn{
+  font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;
+  padding:10px 22px;border-radius:100px;border:none;cursor:pointer;
+  transition:transform .12s,opacity .12s;letter-spacing:.01em;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 2px 12px rgba(22,101,52,.25);}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px);}
+.btn-secondary{background:var(--ink);color:#f5f4f1;}
+.btn-secondary:hover{opacity:.82;}
+.btn-ghost{background:transparent;color:var(--ink2);border:1.5px solid var(--border2);}
+.btn-ghost:hover{background:var(--surface2);}
+.btn:active{transform:scale(.97);}
+.btn.hidden{display:none;}
+
+/* Category end result */
+.cat-end-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px;text-align:center;
+  box-shadow:var(--shadow);animation:fadeUp .4s ease;
+}
+.cat-end-ring{
+  width:90px;height:90px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 20px;border:3px solid;
+}
+.cat-end-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--ink);margin-bottom:8px;}
+.cat-end-msg{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:24px;max-width:440px;margin-left:auto;margin-right:auto;}
+.cat-end-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.ces-box{background:var(--surface2);border-radius:10px;padding:14px 20px;min-width:100px;}
+.ces-n{font-family:'Playfair Display',serif;font-size:26px;color:var(--ink);}
+.ces-l{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
+
+/* ══════════════════════════════════════════
+   RESULTS / REVIEW PAGE
+══════════════════════════════════════════ */
+#page-results{background:var(--bg);}
+.results-wrap{max-width:900px;margin:0 auto;padding:36px 24px 80px;}
+
+.results-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:28px;overflow-x:auto;}
+.rtab{
+  font-size:13px;font-weight:500;padding:10px 18px;
+  cursor:pointer;border:none;background:none;color:var(--ink3);
+  border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;
+}
+.rtab:hover{color:var(--ink);}
+.rtab.active-tab{color:var(--accent);border-bottom-color:var(--accent);}
+
+.results-tab-content{display:none;}
+.results-tab-content.active-tab-content{display:block;}
+
+/* Overview */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:32px;}
+.ov-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.ov-name{font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:12px;}
+.ov-score{display:flex;align-items:baseline;gap:4px;margin-bottom:8px;}
+.ov-score .big{font-family:'Playfair Display',serif;font-size:30px;color:var(--ink);}
+.ov-score .of{font-size:13px;color:var(--ink3);}
+.ov-bar-wrap{height:5px;background:var(--surface3);border-radius:10px;overflow:hidden;}
+.ov-bar{height:100%;border-radius:10px;transition:width .6s ease;}
+.ov-pct{font-size:11px;color:var(--ink3);margin-top:5px;}
+.ov-status-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+
+/* Review item */
+.review-section{margin-bottom:36px;}
+.review-section h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.rev-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;margin-bottom:12px;
+  box-shadow:0 1px 6px rgba(0,0,0,.04);
+}
+.rev-card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.rev-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.rev-dot.full{background:var(--accent2);}
+.rev-dot.half{background:#d97706;}
+.rev-dot.none{background:#dc2626;}
+.rev-q-num{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.rev-statement{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);line-height:1.55;}
+.rev-result-badge{
+  margin-left:auto;flex-shrink:0;
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;
+}
+.rev-result-badge.full{background:var(--accent-bg);color:var(--accent);}
+.rev-result-badge.half{background:var(--amber-bg);color:var(--amber);}
+.rev-result-badge.none{background:var(--red-bg);color:var(--red);}
+.rev-correct-opts{margin-bottom:10px;}
+.rev-co-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:7px;}
+.rev-co-item{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--accent-bg);border:1px solid var(--accent-border);
+  border-radius:8px;padding:10px 13px;margin-bottom:6px;font-size:13px;color:var(--ink);line-height:1.55;
+}
+.rev-co-item .co-check{color:var(--accent);flex-shrink:0;margin-top:1px;}
+.rev-explanation-box{
+  background:var(--surface2);border-radius:8px;padding:12px 15px;
+  font-size:13px;color:var(--ink2);line-height:1.7;
+}
+.rev-explanation-box .exp-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:6px;}
+.rev-synonyms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.syn-pair{
+  font-size:12px;padding:4px 10px;border-radius:100px;
+  background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);
+}
+.syn-pair span{color:var(--ink3);}
+.empty-state{text-align:center;padding:60px 20px;color:var(--ink3);}
+.empty-state .es-icon{font-size:40px;margin-bottom:14px;}
+.empty-state h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink2);margin-bottom:8px;}
+.empty-state p{font-size:14px;line-height:1.65;}
+
+/* ══════════════════════════════════════════
+   BONUS PRACTICE PAGE
+══════════════════════════════════════════ */
+#page-bonus{background:var(--bg);}
+.bonus-wrap{max-width:760px;margin:0 auto;padding:36px 24px 80px;}
+.bonus-header{margin-bottom:28px;}
+.bonus-header h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,34px);color:var(--ink);margin-bottom:8px;}
+.bonus-header p{font-size:14px;color:var(--ink2);line-height:1.65;}
+.bonus-progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;}
+.bonus-prog-track{flex:1;height:5px;background:var(--surface3);border-radius:10px;overflow:hidden;}
+.bonus-prog-fill{height:100%;border-radius:10px;background:var(--purple);transition:width .4s;}
+.bonus-prog-text{font-size:12px;color:var(--ink3);white-space:nowrap;}
+.bonus-score-badge{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border);font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;}
+/* Bonus single-select */
+.opt-btn.bonus-correct{background:#f0fdf4;border-color:#16a34a;}
+.opt-btn.bonus-correct .opt-letter{background:#16a34a;border-color:#16a34a;color:#fff;}
+.opt-btn.bonus-wrong{background:var(--red-bg);border-color:#dc2626;}
+.opt-btn.bonus-wrong .opt-letter{background:#dc2626;border-color:#dc2626;color:#fff;}
+.opt-btn.bonus-reveal{background:#f0fdf4;border-color:#16a34a;opacity:.6;}
+.opt-btn.bonus-reveal .opt-letter{background:#16a34a;border-color:#16a34a;color:#fff;}
+/* Bonus feedback */
+.feedback-box.bonus-correct-fb{background:#f0fdf4;color:#14532d;border:1px solid #86efac;}
+.feedback-box.bonus-wrong-fb{background:var(--red-bg);color:#7f1d1d;border:1px solid #fca5a5;}
+/* Bonus results */
+.bonus-results-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px;text-align:center;
+  box-shadow:var(--shadow);animation:fadeUp .4s ease;
+}
+.bonus-results-section{margin-top:28px;text-align:left;}
+.bonus-rev-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 20px;margin-bottom:10px;
+}
+.bonus-rev-q{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);margin-bottom:10px;line-height:1.5;}
+.bonus-rev-answer{
+  display:flex;gap:9px;align-items:flex-start;
+  background:var(--accent-bg);border:1px solid var(--accent-border);
+  border-radius:7px;padding:9px 12px;font-size:13px;color:var(--ink);margin-bottom:8px;
+}
+.bonus-rev-exp{font-size:12.5px;color:var(--ink2);line-height:1.65;background:var(--surface2);border-radius:7px;padding:10px 12px;margin-bottom:6px;}
+.bonus-rev-syns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+
+/* ── FOOTER ── */
+.app-footer{text-align:center;padding:24px 16px 20px;font-size:11px;color:var(--ink3);border-top:1px solid var(--border);}
+.app-footer span{color:var(--ink2);}
+
+@media(max-width:600px){
+  .topnav{padding:0 14px;}
+  .nav-links{gap:2px;}
+  .nav-link{padding:5px 8px;font-size:11px;}
+  .q-card{padding:20px 18px;}
+  .q-statement{font-size:16px;}
+  .opt-btn{font-size:13px;}
+  .results-tabs{gap:0;}
+  .rtab{padding:8px 12px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── GLOBAL NAV ── -->
+<nav class="topnav">
+  <div class="nav-logo" onclick="showPage('home')">IELTS <span>Master</span></div>
+  <div class="nav-links">
+    <button class="nav-link" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-link" id="nav-cambridge" onclick="showPage('cambridge')">Cambridge T2</button>
+    <button class="nav-link results-indicator" id="nav-results" onclick="showPage('results')">Results <span class="badge" id="resultsBadge" style="display:none"></span></button>
+    <button class="nav-link" id="nav-bonus" onclick="showPage('bonus')">Bonus Practice</button>
+  </div>
+</nav>
+
+<!-- ══════════ PAGE: HOME ══════════ -->
+<div class="page active" id="page-home">
+  <div class="home-hero fade-up">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Cambridge IELTS Writing Task 2</div>
+      <h1 class="hero-title">Master the Art of<br><em>Paraphrasing</em></h1>
+      <p class="hero-desc">Practice with authentic Cambridge IELTS prompts. Choose individual essay categories, track your progress, and review detailed explanations to sharpen your vocabulary range.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hn">40</div><div class="hl">Cambridge Qs</div></div>
+        <div class="hstat"><div class="hn">5</div><div class="hl">Categories</div></div>
+        <div class="hstat"><div class="hn">30</div><div class="hl">Bonus Qs</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="section-card" onclick="showPage('cambridge')">
+        <div class="sc-top">
+          <div class="sc-icon" style="background:#f0fdf4;font-size:20px;">📚</div>
+          <div class="sc-text">
+            <div class="sc-title">Cambridge Task 2 Practice</div>
+            <div class="sc-sub">Real IELTS essay prompts · Select 2 correct answers</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+        <div class="sc-meta">
+          <span class="sc-tag" style="background:#f0fdf4;color:#166534;">Adv &amp; Dis</span>
+          <span class="sc-tag" style="background:#eff6ff;color:#1e40af;">Discussion</span>
+          <span class="sc-tag" style="background:#f5f3ff;color:#6d28d9;">Double Q</span>
+          <span class="sc-tag" style="background:#fffbeb;color:#92400e;">Opinion</span>
+          <span class="sc-tag" style="background:#fef2f2;color:#991b1b;">Problem–Sol</span>
+        </div>
+      </div>
+      <div class="section-card" onclick="showPage('bonus')">
+        <div class="sc-top">
+          <div class="sc-icon" style="background:#f5f3ff;font-size:20px;">✏️</div>
+          <div class="sc-text">
+            <div class="sc-title">Bonus Paraphrasing Practice</div>
+            <div class="sc-sub">Extra challenges · 1 correct answer from 4 options</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+        <div class="sc-meta">
+          <span class="sc-tag" style="background:#f5f3ff;color:#6d28d9;">30 Questions</span>
+          <span class="sc-tag" style="background:#f0fdf4;color:#166534;">Synonyms Focus</span>
+          <span class="sc-tag" style="background:#eff6ff;color:#1e40af;">Explanations</span>
+        </div>
+      </div>
+      <div class="section-card" onclick="showPage('results')">
+        <div class="sc-top">
+          <div class="sc-icon" style="background:#fffbeb;font-size:20px;">📊</div>
+          <div class="sc-text">
+            <div class="sc-title">Results &amp; Review</div>
+            <div class="sc-sub">Saved scores · Detailed explanations · Synonym guides</div>
+          </div>
+          <div class="sc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="app-footer"><span>© 2025 aliya.rakhmetzhan</span> · IELTS Cambridge Paraphrasing Practice · For educational use only</div>
+</div>
+
+<!-- ══════════ PAGE: CAMBRIDGE ══════════ -->
+<div class="page" id="page-cambridge">
+  <div class="cat-page-wrap fade-up">
+    <div class="page-header">
+      <button class="ph-back" onclick="showPage('home')">← Back to home</button>
+      <h1>Cambridge Task 2 — Paraphrasing</h1>
+      <p>Choose a category to practise. Each question has <strong>2 correct paraphrases</strong> from 6 options. Your results are saved automatically.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+  <div class="app-footer"><span>© 2025 aliya.rakhmetzhan</span> · IELTS Cambridge Paraphrasing Practice · For educational use only</div>
+</div>
+
+<!-- ══════════ PAGE: QUIZ ══════════ -->
+<div class="page" id="page-quiz">
+  <div class="quiz-topbar">
+    <div class="qtb-info">
+      <div class="qtb-cat" id="qtbCat">Category</div>
+      <div class="qtb-progress-row">
+        <div class="qtb-track"><div class="qtb-fill" id="qtbFill" style="width:0%"></div></div>
+        <div class="qtb-nums" id="qtbNums">0 / 0</div>
+      </div>
+    </div>
+    <div class="qtb-score-box">Score: <b id="qtbScore">0</b></div>
+    <button class="btn btn-ghost" style="font-size:12px;padding:7px 14px;" onclick="exitQuiz()">← Exit</button>
+  </div>
+  <div class="quiz-body" id="quizBody"></div>
+  <div class="app-footer"><span>© 2025 aliya.rakhmetzhan</span></div>
+</div>
+
+<!-- ══════════ PAGE: RESULTS ══════════ -->
+<div class="page" id="page-results">
+  <div class="results-wrap fade-up">
+    <div class="page-header">
+      <button class="ph-back" onclick="showPage('home')">← Back to home</button>
+      <h1>Results &amp; Review</h1>
+      <p>View your saved scores for each category, with detailed explanations and paraphrasing notes.</p>
+    </div>
+    <div class="results-tabs" id="resultsTabs"></div>
+    <div id="resultsTabContents"></div>
+  </div>
+  <div class="app-footer"><span>© 2025 aliya.rakhmetzhan</span> · IELTS Cambridge Paraphrasing Practice · For educational use only</div>
+</div>
+
+<!-- ══════════ PAGE: BONUS ══════════ -->
+<div class="page" id="page-bonus">
+  <div class="bonus-wrap" id="bonusWrap"></div>
+  <div class="app-footer"><span>© 2025 aliya.rakhmetzhan</span> · IELTS Paraphrasing Practice · For educational use only</div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════
+   DATA
+════════════════════════════════════════════ */
+const CATS = [
+  {name:"Advantages & Disadvantages Essay", short:"Adv/Dis", color:"#166534", colorBg:"#f0fdf4", colorBorder:"#86efac", qCount:7, desc:"Questions that ask you to evaluate benefits and drawbacks of a given situation."},
+  {name:"Discussion Essay", short:"Discussion", color:"#1e40af", colorBg:"#eff6ff", colorBorder:"#93c5fd", qCount:13, desc:"Questions presenting two contrasting opinions for you to explore."},
+  {name:"Double Question Essay", short:"Double Q", color:"#6d28d9", colorBg:"#f5f3ff", colorBorder:"#c4b5fd", qCount:8, desc:"Questions containing two distinct questions requiring separate answers."},
+  {name:"Opinion Essay", short:"Opinion", color:"#92400e", colorBg:"#fffbeb", colorBorder:"#fcd34d", qCount:15, desc:"Questions asking for and justification of your personal stance."},
+  {name:"Problem–Solution Essay", short:"Problem–Sol", color:"#991b1b", colorBg:"#fef2f2", colorBorder:"#fca5a5", qCount:1, desc:"Questions requiring identification of causes and proposal of solutions."}
+];
+
+const CAT_BOUNDARIES = [0,7,20,28,43,44];
+
+const QUESTIONS = [
+/* CAT 0 */
+{cat:0,statement:"Some people have decided to reduce the number of times they fly every year or to stop flying altogether.",correct:["Certain individuals have chosen to cut down on or completely give up air travel.","A number of people have opted to limit or entirely cease their use of aeroplanes for travel."],distractors:["Airlines are introducing policies to reduce the environmental impact of flights.","Many travellers are switching from short-haul flights to train journeys for environmental reasons.","Flying is becoming less affordable for ordinary people due to rising fuel costs.","Governments are being urged to impose restrictions on how often citizens can travel by air."],explanation:"The key ideas are: people voluntarily choosing to fly less or not at all. Option A uses 'cut down on / completely give up' and Option B uses 'limit / entirely cease' — both preserve the voluntary nature and the choice between reduction or stopping.",synonyms:["fly → air travel","reduce → cut down on / limit","stop → give up / cease","people → individuals / a number of people"]},
+
+{cat:0,statement:"In many countries, people are now living longer than ever before. Some people say an aging population creates problems for governments. Other people think there are benefits if society has more elderly people.",correct:["Across numerous nations, life expectancy has reached historically high levels, leading to debate over whether a greater proportion of older citizens is a burden or an asset to society.","In various countries, increased longevity has prompted discussion about whether governments face difficulties or advantages when the elderly make up a larger share of the population."],distractors:["Medical advances have made it possible for elderly people to remain active and independent for longer.","Retirement ages are being raised in many countries to cope with the financial demands of aging populations.","The elderly are an important source of wisdom and experience that younger generations can learn from.","Demographic shifts are forcing governments to reconsider their healthcare and pension spending priorities."],explanation:"Both correct options capture three elements: increased longevity, governmental challenges, and potential societal benefits of more elderly citizens.",synonyms:["living longer → increased longevity / life expectancy","elderly / old people → older citizens / the aged","problems → difficulties / burden","benefits → advantages / asset"]},
+
+{cat:0,statement:"It is important for people to take risks, both in their professional lives and their personal lives.",correct:["Being willing to take chances is valuable not only in one's career but also in everyday personal decisions.","Risk-taking plays a significant role in both the workplace and individuals' private lives."],distractors:["Entrepreneurs who take financial risks are more likely to succeed in business than cautious managers.","Young people are generally more willing to take risks than older, more experienced individuals.","Some risks are unavoidable in life, whether people choose to face them or not.","Risk management strategies help companies and individuals minimise negative outcomes."],explanation:"The paraphrase must cover: the importance/value of risk-taking AND that it applies to both professional and personal spheres.",synonyms:["important → valuable / significant","risks → chances / risk-taking","professional lives → career / workplace","personal lives → private lives / everyday decisions"]},
+
+{cat:0,statement:"In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers.",correct:["It is predicted that in time, all road vehicles — from private cars to public transport — will operate autonomously, carrying only passengers rather than requiring a driver.","A future is envisaged in which every type of road vehicle will be self-driving, meaning occupants will solely be travellers with no need for a human operator."],distractors:["Self-driving technology is already being tested in several countries and is expected to become mainstream soon.","The introduction of autonomous vehicles will significantly reduce the number of road accidents caused by human error.","Driverless cars rely on sophisticated artificial intelligence and sensor systems to navigate safely.","Many people are concerned about the reliability and safety of fully automated transport systems."],explanation:"The paraphrase must include: all vehicles becoming driverless, and the only occupants being passengers (not drivers).",synonyms:["driverless → autonomous / self-driving","cars, buses, trucks → road vehicles","passengers → travellers / occupants","driver → human operator"]},
+
+{cat:0,statement:"In some cultures, children are often told that they can achieve anything if they try hard enough.",correct:["Within certain societies, young people are frequently encouraged to believe that effort leads to unlimited success.","There are cultures in which it is common to teach children that determination and perseverance can lead to any goal being reached."],distractors:["Parents in many countries prioritise academic achievement over social skills in their children's upbringing.","Children who receive encouragement at home tend to perform better in school than those who do not.","Some psychologists argue that praising effort is more effective than praising natural ability.","Cultural attitudes toward failure differ considerably around the world."],explanation:"The core idea is a cultural belief that children can achieve anything through sufficient effort.",synonyms:["cultures → societies","children → young people","try hard → effort / determination / perseverance","achieve anything → unlimited success / any goal"]},
+
+{cat:0,statement:"At the present time, the population of some countries includes a relatively large number of young adults, compared with the number of older people.",correct:["Currently, certain nations have a demographic profile in which young adults significantly outnumber the elderly.","In some countries today, the proportion of younger members of the population is considerably higher than that of senior citizens."],distractors:["Birth rates in developing nations tend to be significantly higher than in industrialised countries.","Countries with young populations often have rapidly growing economies and expanding labour markets.","An imbalance between age groups can lead to long-term social and economic challenges for governments.","Migration patterns often affect the age distribution of a country's population over time."],explanation:"Key elements: currently, some countries, high proportion of young adults relative to older people.",synonyms:["at the present time → currently / today","countries → nations","young adults → younger members / youth","older people → elderly / senior citizens","large number → significant proportion / considerably higher"]},
+
+{cat:0,statement:"Many museums charge for admission while others are free.",correct:["Some museums require visitors to pay an entry fee, whereas others allow people to enter at no cost.","There is a distinction between museums that impose an admission charge and those that offer free access to the public."],distractors:["Government funding is the main reason why some museums are able to offer free entry to visitors.","Paid museums often provide a higher quality of exhibits and better facilities than free museums.","The debate over whether museums should charge for entry has been ongoing for many decades.","Museum attendance is generally higher when no admission fee is required."],explanation:"The statement only says some charge and some are free. Both correct paraphrases state exactly this without adding claims about funding, quality, or attendance.",synonyms:["charge for admission → require payment / impose a charge","free → at no cost / free access","museums → cultural institutions / galleries"]},
+
+/* CAT 1 */
+{cat:1,statement:"Some people think that competition at work, at school and in daily life is a good thing. Others believe that we should try to cooperate more, rather than competing against each other.",correct:["There is disagreement about whether rivalry in professional, academic and everyday contexts is beneficial, or whether collaboration should be prioritised over competition.","While some argue that competing in work, education and everyday life has positive effects, others contend that working together is a more desirable approach."],distractors:["Competitive individuals tend to be more successful in their careers than those who prefer collaboration.","Schools that foster a competitive environment often produce students with higher academic achievements.","Teamwork is an essential skill that employers increasingly value in the modern workplace.","The rise of cooperative workplaces has led to greater job satisfaction among employees."],explanation:"Both correct options present the two contrasting views fairly: competition as positive vs. cooperation as preferable.",synonyms:["competition → rivalry","cooperate → collaborate / work together","at school → academic contexts","beneficial → positive effects","competing → rivalry"]},
+
+{cat:1,statement:"Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification.",correct:["Among university students, there is a divide between those who wish to broaden their knowledge beyond their core discipline and those who prefer to focus entirely on obtaining their degree.","Whilst some higher education students favour exploring a variety of subjects alongside their primary field, others argue that full dedication to one's chosen qualification is more valuable."],distractors:["A broad university education prepares graduates better for the rapidly changing demands of the job market.","Many employers prefer candidates who have studied a range of subjects rather than those with a narrow specialisation.","University students who engage in extracurricular activities often perform better academically.","Postgraduate qualifications are increasingly necessary for career advancement in many professional fields."],explanation:"The two opposing positions are: studying diverse subjects vs. focusing solely on one's main qualification.",synonyms:["university → higher education","main subjects → core discipline / primary field","qualification → degree","all their time → full dedication","learn about other subjects → broaden knowledge / explore variety"]},
+
+{cat:1,statement:"Some people believe that professionals, such as doctors and engineers, should be required to work in the country where they did their training. Others believe they should be free to work in another country if they wish.",correct:["There is debate over whether skilled workers like medical and engineering professionals ought to be obliged to remain in their home country after training, or whether they should have the freedom to seek employment abroad.","Opinions differ on whether trained specialists, including those in medicine and engineering, should be compelled to serve their home nation or permitted to choose to work overseas."],distractors:["The emigration of highly skilled workers from developing nations is commonly referred to as 'brain drain'.","International agreements help regulate the movement of qualified professionals between countries.","Many doctors and engineers choose to work abroad because salaries are considerably higher in wealthier nations.","Host countries benefit economically from the arrival of trained foreign professionals."],explanation:"The paraphrase must capture both views: mandatory service in the training country vs. freedom to work abroad.",synonyms:["professionals → skilled workers / specialists","required to → obliged to / compelled to","free → permitted / have the freedom","another country → abroad / overseas","home country → home nation"]},
+
+{cat:1,statement:"Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it.",correct:["There are contrasting views on whether advertising remains a highly effective tool for influencing purchasing decisions or whether its prevalence has caused consumers to become desensitised to it.","Opinions are divided between those who regard advertising as a powerful force in driving consumer behaviour and those who feel its ubiquity means it is largely ignored."],distractors:["Online advertising has become far more sophisticated and targeted than traditional forms of marketing.","Children and teenagers are particularly vulnerable to the influence of advertising due to their limited critical thinking skills.","Many consumers actively use tools such as ad blockers to avoid being exposed to digital advertising.","Advertising revenues fund the majority of free online content that people consume on a daily basis."],explanation:"Two views: advertising is very persuasive vs. advertising is so widespread it is now ignored.",synonyms:["extremely successful → highly effective / powerful","persuading → influencing / driving behaviour","common → prevalent / ubiquitous","no longer pay attention → desensitised / ignored"]},
+
+{cat:1,statement:"Some people believe that it is best to accept a bad situation, such as an unsatisfactory job or shortage of money. Others argue that it is better to try and improve such situations.",correct:["There is a divergence of opinion between those who advocate resignation to unfavourable circumstances like poor employment or financial hardship and those who favour actively working to change them.","Views differ on whether individuals should come to terms with negative situations such as inadequate income or dissatisfying work, or whether they should strive to make improvements."],distractors:["Positive thinking has been shown to help people cope more effectively with stress and adversity.","Financial literacy programmes can help individuals improve their economic situation more effectively.","Unemployment support services play an important role in helping people find new employment opportunities.","Resilience and adaptability are increasingly regarded as key personal qualities in the modern world."],explanation:"Both sides must be represented: acceptance of bad situations vs. taking action to improve them.",synonyms:["accept → resign to / come to terms with","bad situation → unfavourable circumstances / negative situations","unsatisfactory job → dissatisfying work / poor employment","shortage of money → financial hardship / inadequate income","improve → strive to change / work to improve"]},
+
+{cat:1,statement:"Some people say that the main environmental problem of our time is the loss of particular species of plants and animals. Others say that there are more important environmental problems.",correct:["There is disagreement about whether biodiversity loss — specifically the extinction of certain flora and fauna — represents the most pressing ecological challenge we face, or whether other environmental issues take precedence.","Whilst some people consider the disappearance of specific plant and animal species to be the foremost environmental concern of our era, others maintain that different ecological problems are of greater urgency."],distractors:["Habitat destruction caused by deforestation is the leading driver of biodiversity loss worldwide.","Climate change, ocean pollution and plastic waste are often cited as among the most serious environmental challenges.","International conservation agreements such as CITES have helped protect many endangered species.","Urban expansion continues to threaten the natural habitats of countless species of wildlife."],explanation:"Both correct options capture: species loss as THE main environmental issue (one view) vs. other problems being more important (opposing view).",synonyms:["environmental problem → ecological challenge / concern","loss of species → biodiversity loss / extinction / disappearance","plants and animals → flora and fauna","our time → our era","more important → of greater urgency / take precedence"]},
+
+{cat:1,statement:"Some people say History is one of the most important school subjects. Other people think that, in today's world, subjects like Science and Technology are more important than History.",correct:["There is debate over whether History ranks among the most vital subjects in the school curriculum or whether, given contemporary demands, STEM subjects hold greater educational value.","Opinions are divided between those who regard History as an essential school subject and those who argue that modern society requires a greater emphasis on Science and Technology in education."],distractors:["Students who study History develop stronger critical thinking and analytical skills than those who focus on sciences.","Many universities require applicants to have studied History at secondary school level for entry into humanities programmes.","The inclusion of local and national history in school curricula helps foster a sense of cultural identity.","STEM graduates tend to earn higher salaries and experience lower rates of unemployment than arts graduates."],explanation:"Two viewpoints: History as most important vs. Science/Technology as more relevant in today's world.",synonyms:["most important → most vital / essential","school subjects → curriculum / school subjects","today's world → modern society / contemporary","Science and Technology → STEM subjects"]},
+
+{cat:1,statement:"Some people believe that it is good to share as much information as possible in scientific research, business and the academic world. Others believe that some information is too important or too valuable to be shared freely.",correct:["There is debate over whether the free exchange of knowledge in fields such as science, commerce and academia is beneficial, or whether certain information is too sensitive or significant to be openly distributed.","Contrasting views exist between advocates of maximum information-sharing across research, business and academic sectors and those who argue that particularly valuable or critical knowledge should not be freely accessible."],distractors:["Open-access publishing has transformed the way scientific findings are disseminated to the global research community.","Intellectual property laws exist to protect companies and individuals from having their ideas used without permission.","Whistleblowing policies encourage employees to report information about misconduct without fear of consequences.","Academic plagiarism is a growing concern in higher education institutions around the world."],explanation:"Both views must be captured: open sharing of information as positive vs. some information being too valuable/sensitive to share freely.",synonyms:["share → exchange / distribute","information → knowledge","scientific research → science / research","business → commerce","academic world → academia","too valuable → too significant / critical"]},
+
+{cat:1,statement:"In a number of countries, some people think it is necessary to spend large sums of money on constructing new railway lines for very fast trains between cities. Others believe the money should be spent on improving existing public transport.",correct:["There is disagreement in several nations over whether substantial investment should go towards building new high-speed rail infrastructure, or whether funds would be better directed at upgrading current public transport systems.","Opinions differ on whether it is preferable to allocate significant resources to new high-speed intercity rail projects or to use that expenditure to enhance the public transport that already exists."],distractors:["High-speed rail has been shown to significantly reduce journey times between major cities in countries such as Japan and France.","Investment in railway infrastructure can stimulate economic growth by connecting previously isolated regions.","Many commuters in large cities rely on buses and underground rail systems for their daily journeys.","Environmental campaigners argue that public transport investment is essential to reducing urban carbon emissions."],explanation:"Two sides: new high-speed rail construction vs. improving existing public transport.",synonyms:["large sums of money → substantial investment / significant resources","constructing → building","very fast trains → high-speed rail","improving → upgrading / enhancing","existing → current"]},
+
+{cat:1,statement:"Some people believe that allowing children to make their own choices on everyday matters (such as food, clothes and entertainment) is likely to result in a society of individuals who only think about their own wishes. Other people believe that it is important for children to make decisions about matters that affect them.",correct:["There is a divergence of opinion on whether giving children autonomy over daily decisions such as diet, clothing and leisure could foster excessive self-centredness, or whether such decision-making is a valuable part of children's development.","Views differ on whether permitting children to choose for themselves in areas like food, dress and entertainment leads to a self-absorbed society, or whether it is fundamentally important that young people have agency over decisions relevant to their own lives."],distractors:["Child psychologists generally agree that a degree of independence is essential for healthy emotional development.","Parents in many cultures make the majority of decisions for their children until they reach adulthood.","Consumer culture and advertising have a significant influence on the choices children make about food and clothing.","Schools increasingly use student voice initiatives to involve young people in decisions about their education."],explanation:"The contrast: children's autonomy leading to selfishness vs. the value of children making decisions about their own lives.",synonyms:["choices → decisions / autonomy","everyday matters → daily decisions","food, clothes, entertainment → diet, clothing, leisure","only think about their own wishes → self-centred / self-absorbed","affect them → relevant to their own lives"]},
+
+{cat:1,statement:"Some people say that the only reason for learning a foreign language is in order to travel to or work in a foreign country. Others say that these are not the only reasons why someone should learn a foreign language.",correct:["There is debate over whether the sole motivation for studying another language is practical — namely, travel or employment abroad — or whether learning a foreign language offers wider benefits beyond these purposes.","Opinions differ on whether foreign language learning is exclusively justified by the need to travel or work overseas, or whether there are additional valuable reasons to acquire a second language."],distractors:["Research shows that learning a second language enhances cognitive abilities such as memory, problem-solving and multitasking.","English has become the global lingua franca of business, science and international diplomacy.","Immersion programmes, where learners live in a country where the target language is spoken, are considered highly effective.","Many schools now introduce foreign language teaching from the earliest years of primary education."],explanation:"Two views: foreign languages only for travel/work vs. additional reasons exist.",synonyms:["only reason → sole motivation / exclusively justified","learning → studying / acquiring","foreign language → second language / another language","travel or work → travel or employment abroad"]},
+
+{cat:1,statement:"Many governments think that economic progress is their most important goal. Some people, however, think that other types of progress are equally important for a country.",correct:["While numerous administrations place economic development at the top of their national agenda, there are those who argue that other forms of advancement deserve equal priority.","There is a view that governments prioritise economic growth above all else, yet some people contend that a country's progress in non-economic areas is just as significant."],distractors:["GDP per capita is the most widely used measure of a country's economic performance and standard of living.","Sustainable development goals address both economic and non-economic aspects of national progress.","Countries with strong economies are generally better equipped to fund healthcare, education and infrastructure.","Critics of economic growth models argue that they fail to account for environmental degradation and social inequality."],explanation:"Two views: governments seeing economic growth as the top priority vs. other kinds of progress being equally important.",synonyms:["governments → administrations","economic progress → economic development / growth","most important goal → top priority / above all else","other types of progress → other forms of advancement / non-economic areas"]},
+
+{cat:1,statement:"Some people think that all university students should study whatever they like. Others believe that they should only be allowed to study subjects that will be useful in the future, such as those related to science and technology.",correct:["There is disagreement over whether higher education students should be free to pursue any academic discipline of their choosing, or whether universities should restrict study to practically relevant fields such as science and technology.","Opinions are divided between those who advocate complete freedom of subject choice for university students and those who argue that only future-oriented disciplines, particularly in the sciences and technology, should be studied."],distractors:["Liberal arts education is particularly valued in North American universities for developing well-rounded graduates.","There is a significant global shortage of graduates in engineering, computing and other STEM disciplines.","Student satisfaction rates are highest among those who are studying a subject they are genuinely passionate about.","Government funding for universities is increasingly being directed towards science and technology departments."],explanation:"Two sides: free choice of subjects vs. only practically useful subjects like science and technology.",synonyms:["study whatever they like → pursue any discipline / freedom of choice","useful → practically relevant / future-oriented","only be allowed → restricted to","science and technology → STEM disciplines"]},
+
+/* CAT 2 */
+{cat:2,statement:"In many countries, primary and secondary schools close for two months or more in the summer holidays.",correct:["Across numerous nations, schools at both elementary and secondary level have a summer vacation period of at least two months.","It is common in many parts of the world for both primary and high schools to have an extended summer break lasting two months or longer."],distractors:["Extended summer holidays give children the opportunity to develop social skills outside of the formal school environment.","Many parents struggle to arrange adequate childcare during the long summer school holidays.","The traditional academic calendar was designed around agricultural seasons that are no longer relevant today.","Summer learning programmes help prevent the loss of academic progress that can occur during long school breaks."],explanation:"The statement is factual: many countries have summer holidays of two months or more for primary and secondary schools.",synonyms:["primary schools → elementary schools","secondary schools → high schools","two months or more → at least two months / two months or longer","summer holidays → summer vacation / summer break","many countries → numerous nations / many parts of the world"]},
+
+{cat:2,statement:"Many aspects of the way people dress today are influenced by global fashion trends.",correct:["International fashion trends have a significant impact on how people in today's world choose to clothe themselves.","The clothing choices of contemporary society are shaped in large part by trends that span the globe."],distractors:["Social media influencers play a major role in determining which fashion trends become popular worldwide.","The fast fashion industry has been criticised for its negative environmental and social consequences.","Traditional clothing styles are being displaced by Western fashion in many parts of the developing world.","People in urban areas are more likely to follow international fashion trends than those living in rural regions."],explanation:"The statement simply says global fashion trends influence how people dress. Correct paraphrases convey this without adding causes or consequences.",synonyms:["aspects of the way people dress → clothing choices","influenced by → shaped by / have an impact on","global → international / spanning the globe","today → contemporary / today's world"]},
+
+{cat:2,statement:"Some children spend hours every day on their smartphones.",correct:["Certain young people devote a considerable amount of daily time to using their mobile phones.","There are children who spend large portions of each day engaged with their smartphones."],distractors:["Excessive smartphone use has been linked to sleep disturbances, anxiety and reduced academic performance in young people.","Parents and educators are increasingly concerned about the amount of screen time children are exposed to.","Many popular apps and games are specifically designed to keep young users engaged for as long as possible.","Smartphone addiction is now recognised as a genuine behavioural health concern by many psychologists."],explanation:"The statement is straightforward: some children use smartphones for many hours each day. Correct paraphrases avoid adding consequences or concerns.",synonyms:["children → young people","hours every day → considerable amount of daily time / large portions of each day","smartphones → mobile phones","spend → devote / engaged with"]},
+
+{cat:2,statement:"In some countries, more and more people are becoming interested in finding out about the history of the house or building they live in.",correct:["There is a growing interest among residents in certain nations in researching the historical background of their homes.","In various countries, an increasing number of individuals are keen to discover the past of the property they inhabit."],distractors:["Heritage conservation organisations work to preserve historically significant buildings and sites for future generations.","Property developers sometimes convert old or listed buildings into residential or commercial spaces.","Genealogy research has become popular in many countries, particularly following the digitisation of historical records.","Historical architecture tourism attracts millions of visitors to cities with well-preserved old buildings each year."],explanation:"Key idea: growing interest in learning about the history of one's home. Correct paraphrases preserve 'some countries', 'increasing interest', and 'history of the building they live in'.",synonyms:["more and more → growing / increasing","interested in finding out → keen to discover / researching","history → historical background / the past","house or building → home / property","live in → inhabit / reside in"]},
+
+{cat:2,statement:"In their advertising, businesses nowadays usually emphasise that their products are new in some way.",correct:["Contemporary companies tend to highlight novelty and innovation in their products as a central part of their marketing strategies.","It is common practice for modern businesses to stress the newness or originality of their goods in promotional campaigns."],distractors:["Advertising agencies use psychological techniques to make consumers feel that they need to purchase the latest products.","Product innovation cycles have shortened dramatically in sectors such as consumer electronics and fashion.","Consumers are increasingly sceptical of advertising claims and tend to research products independently before purchasing.","Planned obsolescence is a strategy used by some manufacturers to encourage repeat purchasing."],explanation:"The statement is about businesses emphasising novelty/newness in their advertising.",synonyms:["businesses → companies","nowadays → contemporary / modern","emphasise → highlight / stress","new → novelty / newness / originality","advertising → marketing strategies / promotional campaigns","products → goods"]},
+
+{cat:2,statement:"In some countries, owning a home rather than renting one is very important for people.",correct:["In certain nations, home ownership, as opposed to renting accommodation, holds great significance for individuals.","There are countries in which people place a high value on purchasing property rather than living in rented accommodation."],distractors:["Rising property prices in major cities have made home ownership increasingly unaffordable for young people.","Government initiatives such as first-time buyer grants aim to help people who struggle to get onto the property ladder.","The rental market has expanded significantly in recent years as more people opt for flexible living arrangements.","Property ownership is often regarded as a key component of long-term financial security and investment."],explanation:"Core idea: in some countries, buying rather than renting a home is culturally or personally important to people.",synonyms:["owning a home → home ownership / purchasing property","renting → rented accommodation","very important → great significance / high value","countries → nations","people → individuals"]},
+
+{cat:2,statement:"Nowadays many people choose to be self-employed, rather than to work for a company or organisation.",correct:["An increasing number of people today opt for self-employment over working within a corporate or institutional structure.","Working independently, rather than as an employee of a business or institution, is a choice that is becoming more common in contemporary society."],distractors:["The gig economy has made it easier for people to find short-term, project-based work without committing to a single employer.","Self-employed individuals often face greater financial uncertainty due to irregular income and lack of employment benefits.","Remote working technology has blurred the distinction between traditional employment and freelance work.","Tax regulations for self-employed workers vary significantly between different countries and jurisdictions."],explanation:"The statement says more people today choose self-employment over traditional employment.",synonyms:["nowadays → today / contemporary","choose to be self-employed → opt for self-employment","work for a company → working within a corporate structure / employee of a business","many people → increasing number of people"]},
+
+{cat:2,statement:"It is important for children to learn the difference between right and wrong at an early age.",correct:["Teaching children to distinguish between ethical and unethical behaviour from a young age is considered essential.","It is widely regarded as crucial that young children develop an understanding of moral distinctions early in life."],distractors:["Religious upbringing has traditionally played a key role in instilling moral values in children across many cultures.","Schools have a responsibility to reinforce the ethical values taught by parents in the home environment.","Developmental psychologists argue that children's moral reasoning evolves through distinct stages as they grow older.","Children who are taught strong moral values are less likely to engage in antisocial behaviour during adolescence."],explanation:"The statement asserts the importance of moral education at a young age. Correct paraphrases use synonyms: right/wrong → ethical/unethical, early age → from a young age.",synonyms:["right and wrong → ethical and unethical / moral distinctions","children → young children","important → essential / crucial","early age → from a young age / early in life","learn → develop an understanding / be taught"]},
+
+/* CAT 3 */
+{cat:3,statement:"Access to clean water is a basic human right. Therefore, every home should have a water supply that is provided free of charge.",correct:["Since safe drinking water is a fundamental entitlement for all people, it follows that residential water supplies should be made available at no cost.","Clean water being a universal right of humanity logically entails that households ought to receive a cost-free water supply."],distractors:["Water privatisation has been controversial in many developing nations where access to clean water is already limited.","Desalination technology is being explored as a solution to water scarcity in arid regions of the world.","The United Nations officially recognised access to clean water as a human right in a 2010 resolution.","Many cities around the world are investing in water infrastructure upgrades to reduce waste and contamination."],explanation:"Two linked ideas: clean water as a human right → therefore homes should receive it free. Both correct options preserve this logical connection.",synonyms:["clean water → safe drinking water","basic human right → fundamental entitlement / universal right","every home → residential / households","free of charge → at no cost / cost-free"]},
+
+{cat:3,statement:"The working week should be shorter and workers should have a longer weekend.",correct:["It is argued that the number of working days per week ought to be reduced, giving employees more leisure time at the weekend.","A case is made for decreasing the length of the working week in order to extend the amount of rest time available to workers."],distractors:["Studies from countries that have trialled four-day working weeks report improved employee wellbeing and productivity.","Flexible working arrangements, including remote work and flexi-time, are increasingly being offered by employers.","Overwork is associated with a range of serious health issues, including burnout, cardiovascular disease and depression.","The standard five-day working week was established in the early twentieth century as a result of labour movement campaigns."],explanation:"The argument: reduce working days and give workers more weekend time.",synonyms:["shorter → reduced / decreasing","working week → number of working days","longer weekend → more leisure time / rest time","workers → employees"]},
+
+{cat:3,statement:"It is important for everyone, including young people, to save money for their future.",correct:["All individuals, regardless of age, should make saving for the future a financial priority.","Putting money aside for future needs is a practice that is valuable for people of all ages, including the young."],distractors:["Financial literacy education should be introduced in schools to help young people manage their money more effectively.","Rising living costs and student debt make it increasingly difficult for young people to save any portion of their income.","Pension systems in many countries are under strain due to aging populations and lower contribution rates.","Investment accounts and savings bonds are among the tools available to individuals who wish to grow their savings."],explanation:"The core message: saving for the future is important for everyone, specifically including young people.",synonyms:["important → valuable / priority","everyone → all individuals / people of all ages","young people → the young","save money → saving / putting money aside","future → future needs"]},
+
+{cat:3,statement:"In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world.",correct:["It is now common in numerous nations for shoppers to find food products from across the globe available in their local supermarkets.","Across many countries today, supermarkets stock a wide variety of food items that have been sourced from different parts of the world."],distractors:["The global food supply chain has come under criticism for its significant contribution to carbon emissions and environmental damage.","Imported food products are often cheaper than locally grown alternatives due to economies of scale and lower labour costs.","The 'buy local' movement encourages consumers to purchase food that has been grown or produced in their own region.","Advances in refrigeration and logistics have made it possible to transport perishable food over thousands of kilometres."],explanation:"A factual statement: in many countries, supermarkets sell internationally produced food.",synonyms:["consumers → shoppers","supermarket → supermarkets / local stores","food produced all over the world → food from across the globe / sourced from different parts","many countries → numerous nations","nowadays → now / today"]},
+
+{cat:3,statement:"The most important aim of science should be to improve people's lives.",correct:["The primary purpose that science ought to serve is enhancing human wellbeing.","Science should above all be directed towards bettering the quality of life for people."],distractors:["Basic scientific research, even when it has no immediate practical application, often leads to important discoveries.","Space exploration, whilst costly, has produced many technological innovations that have benefited everyday life.","Medical science has dramatically increased life expectancy and reduced mortality from many previously fatal diseases.","The commercialisation of scientific research raises ethical concerns about the objectivity of scientists."],explanation:"The statement presents a value judgement: the primary goal of science should be improving human lives.",synonyms:["most important aim → primary purpose / above all","science → scientific endeavour","improve people's lives → enhancing human wellbeing / bettering quality of life"]},
+
+{cat:3,statement:"In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing.",correct:["The migration of people from rural areas to urban centres is causing depopulation of the countryside in numerous countries.","Across many parts of the world, the movement of inhabitants from villages and rural regions to cities is resulting in a decline in the rural population."],distractors:["Urbanisation is associated with improvements in access to education, healthcare and economic opportunities.","Overcrowding and inadequate housing are among the most serious consequences of rapid urban population growth.","Agricultural mechanisation has reduced the need for manual labour, contributing to rural unemployment and outmigration.","Smart city initiatives are being implemented to manage the challenges created by rapid urban growth."],explanation:"The factual chain: people leaving rural areas → moving to cities → countryside losing population.",synonyms:["rural people → inhabitants of rural areas","moving to cities → migration to urban centres","countryside → rural areas / rural regions","decreasing → depopulation / decline","many countries → numerous countries / many parts of the world"]},
+
+{cat:3,statement:"Nowadays, a growing number of people with health problems are trying alternative medicines and treatments instead of visiting their usual doctor.",correct:["An increasing proportion of individuals suffering from health issues are turning to complementary therapies rather than seeking conventional medical care.","More and more people today are exploring non-traditional remedies and treatments as an alternative to consulting their regular physician."],distractors:["Alternative medicine practices such as acupuncture and herbal therapy lack rigorous scientific evidence of their effectiveness.","The high cost of conventional healthcare in some countries has driven patients towards cheaper alternative options.","Regulation of alternative medicine practitioners varies widely, raising concerns about patient safety.","Many doctors now recommend a combination of conventional and complementary treatments for chronic conditions."],explanation:"Growing trend: people with health problems choosing alternative medicine over conventional doctors.",synonyms:["growing number → increasing proportion / more and more","health problems → health issues","alternative medicines → complementary therapies / non-traditional remedies","usual doctor → conventional medical care / regular physician","instead of → rather than / as an alternative to"]},
+
+{cat:3,statement:"Many manufactured food and drink products contain high levels of sugar, which causes many health problems. Sugary products should be made more expensive to encourage people to consume less sugar.",correct:["A large proportion of processed food and beverages have high sugar content, leading to numerous health issues, and it is proposed that raising the price of these products would reduce sugar consumption.","Given that excessive sugar in processed foods and drinks contributes significantly to health problems, one argument is that making such products costlier would discourage their consumption."],distractors:["Sugar taxes have been introduced in several countries, with mixed results in terms of reducing sugar-related health conditions.","Food labelling regulations require manufacturers to display nutritional information including sugar content on all packaged products.","The World Health Organization recommends that free sugars should comprise no more than ten percent of an individual's daily calorie intake.","Obesity rates have risen sharply in recent decades, particularly in countries with high consumption of processed foods."],explanation:"Two points: (1) processed foods contain too much sugar causing health problems, (2) making them more expensive is proposed as a solution.",synonyms:["manufactured → processed","food and drink products → food and beverages","high levels of sugar → high sugar content / excessive sugar","health problems → health issues","more expensive → raising the price / costlier","consume less → reduce consumption / discourage consumption"]},
+
+{cat:3,statement:"In the future, nobody will buy printed books or newspapers because they will be able to read everything they want online without paying.",correct:["It is predicted that print media such as books and newspapers will become obsolete as free online reading replaces them entirely.","A future is anticipated in which digital content available at no cost will make the purchase of physical books and newspapers unnecessary."],distractors:["E-readers and digital tablets have already significantly reduced the sales of physical books in many markets.","The newspaper industry has been in decline for several decades due to falling print circulation and advertising revenue.","Many publishers offer digital subscription services as a way to monetise online content in the face of free alternatives.","Digital piracy and unauthorised sharing of e-books represent a serious challenge to the publishing industry."],explanation:"The prediction: no one will buy print books/newspapers because online content will be free and complete.",synonyms:["nobody will buy → unnecessary / obsolete","printed books or newspapers → print media / physical books","read everything online → digital content","without paying → at no cost / free"]},
+
+{cat:3,statement:"Some people say that music is a good way of bringing people of different cultures and ages together.",correct:["There is a view that music serves as an effective means of uniting individuals from diverse cultural backgrounds and generational groups.","According to some, music has the power to connect people across cultural and generational divides."],distractors:["Music streaming platforms have made it possible for listeners around the world to access music from virtually every culture.","Research suggests that shared musical experiences can build social bonds and reduce feelings of social isolation.","Traditional folk music is an important means of preserving cultural identity and transmitting heritage to younger generations.","The global popularity of certain music genres such as hip-hop and K-pop illustrates the cross-cultural appeal of music."],explanation:"The claim: music unites people of different cultures and ages. Both correct options paraphrase this without adding research or specific genres.",synonyms:["good way → effective means / power","bringing together → uniting / connecting","different cultures → diverse cultural backgrounds","ages → generational groups"]},
+
+{cat:3,statement:"Living in a country where you have to speak a foreign language can cause serious social problems, as well as practical problems.",correct:["Residing in a nation that requires you to communicate in a non-native language may lead to significant difficulties in both social interaction and everyday practical matters.","Serious challenges, both in terms of social integration and day-to-day functionality, can arise from living in a place where one must use a language that is not one's own."],distractors:["Language barriers are among the most significant obstacles faced by immigrants and refugees integrating into a new society.","Language learning apps and immersion programmes can significantly speed up the process of acquiring proficiency in a foreign language.","Many multinational companies operate in English as a common corporate language, regardless of where their employees are from.","Bilingual children have been shown to develop stronger cognitive flexibility than monolingual peers."],explanation:"The statement says living where you must use a foreign language causes both social and practical problems.",synonyms:["living in → residing in","foreign language → non-native language","cause → lead to / arise","social problems → social difficulties / integration challenges","practical problems → practical matters / day-to-day functionality"]},
+
+{cat:3,statement:"Some people believe that nowadays we have too many choices.",correct:["There is a view that the modern world presents individuals with an excessive number of options.","According to some, contemporary life offers people far more choices than are necessary or beneficial."],distractors:["The 'paradox of choice' theory suggests that having more options can lead to greater anxiety and reduced satisfaction.","Consumer culture in developed nations is characterised by an abundance of products and lifestyle options.","Market competition generally leads to greater variety and lower prices, benefiting consumers in the long run.","Decision fatigue is a psychological phenomenon that occurs when people become exhausted from making too many choices."],explanation:"A simple opinion: we have too many choices today.",synonyms:["nowadays → modern world / contemporary","too many choices → excessive number of options / far more choices than necessary","people → individuals"]},
+
+{cat:3,statement:"Governments should spend money on railways rather than roads.",correct:["Public funds should be directed towards rail infrastructure as a priority over road development.","It is argued that government expenditure on transport ought to favour the railway network over the road system."],distractors:["Rail travel produces significantly lower carbon emissions per passenger kilometre than private car use.","Countries with well-developed rail networks consistently rank highly for transport efficiency.","Road infrastructure investment is often prioritised in rural areas where rail networks are not economically viable.","High-speed rail projects require substantial upfront investment but can deliver long-term economic benefits."],explanation:"A policy argument: government money should go to railways, not roads.",synonyms:["governments → public / government expenditure","spend money → direct funds / expenditure","railways → rail infrastructure / railway network","rather than → as a priority over / over","roads → road development / road system"]},
+
+{cat:3,statement:"Some people claim that not enough of the waste from homes is recycled. They say that the only way to increase recycling is for governments to make it a legal requirement.",correct:["There are those who argue that household recycling rates are insufficient, and that legislation making recycling compulsory is the only effective solution.","A view held by some is that the proportion of domestic waste that is recycled remains too low, and that the government must make recycling mandatory to address this."],distractors:["Many local authorities have introduced separate waste collection systems to make it easier for residents to recycle.","Extended producer responsibility schemes require manufacturers to take responsibility for the disposal of their products.","Recycling rates vary considerably between countries due to differences in infrastructure, incentives and public awareness.","Waste-to-energy technologies offer an alternative to recycling for managing non-recyclable household waste."],explanation:"Two points: household recycling is insufficient AND only legal compulsion will increase it.",synonyms:["waste from homes → household / domestic waste","not enough → insufficient / too low","only way → only effective solution","legal requirement → legislation / compulsory / mandatory"]},
+
+{cat:3,statement:"Countries are becoming more and more similar because people can buy the same products anywhere in the world.",correct:["The growing availability of identical goods globally is leading to an increasing convergence between nations in terms of culture and lifestyle.","Nations are progressively losing their distinctiveness as globalisation enables consumers everywhere to purchase the same items."],distractors:["Multinational corporations have been criticised for undermining local businesses and eroding cultural diversity.","The dominance of global brands reflects the power of marketing and brand recognition.","Many consumers actively seek out locally made products as a form of resistance to globalisation.","Trade liberalisation has reduced tariffs and barriers, making it cheaper to import and export goods between countries."],explanation:"The argument: global availability of the same products is making countries more similar.",synonyms:["more and more similar → convergence / losing distinctiveness","countries → nations","buy the same products → identical goods / same items","anywhere in the world → globally / everywhere"]},
+
+/* CAT 4 */
+{cat:4,statement:"In spite of the advances made in agriculture, many people around the world still go hungry.",correct:["Despite significant progress in farming technology and methods, hunger remains a widespread global problem affecting large numbers of people.","Notwithstanding the considerable developments that have taken place in the agricultural sector, food insecurity and starvation continue to affect many individuals worldwide."],distractors:["Modern agricultural technology such as GM crops and precision farming has dramatically increased food yields in many regions.","Climate change is increasingly threatening food security by causing more frequent droughts, floods and crop failures.","International food aid programmes play a vital role in providing emergency nutrition to populations affected by famine.","Unequal distribution of food, rather than a lack of production, is often cited as the main cause of global hunger."],explanation:"The contrast: agricultural progress has been made, yet hunger persists worldwide. Both correct options preserve this concessive structure.",synonyms:["in spite of → despite / notwithstanding","advances → progress / developments","agriculture → farming / agricultural sector","go hungry → hunger / food insecurity / starvation","many people → large numbers / many individuals","around the world → globally / worldwide"]}
+];
+
+/* ════════════════════
+   BONUS QUESTIONS (30)
+════════════════════ */
+const BONUS_QUESTIONS = [
+{q:"The government has invested heavily in public transportation to reduce traffic congestion in major cities.",answer:"The authorities have allocated substantial funds to improve public transit systems in order to ease gridlock in urban areas.",options:["Car manufacturers have developed new electric vehicles to tackle urban pollution problems.","The authorities have allocated substantial funds to improve public transit systems in order to ease gridlock in urban areas.","City planners believe that wider roads are the most effective solution to traffic problems.","Many commuters prefer driving to work despite the availability of buses and trains."],explanation:"'Government' → 'authorities', 'invested heavily' → 'allocated substantial funds', 'public transportation' → 'public transit systems', 'traffic congestion' → 'gridlock', 'major cities' → 'urban areas'.",synonyms:["government → authorities","invested → allocated funds","public transportation → public transit","congestion → gridlock","major cities → urban areas"]},
+
+{q:"Childhood obesity has become a serious public health concern in developed nations.",answer:"Overweight and obese children represent a growing medical and social issue in industrialised countries.",options:["Overweight and obese children represent a growing medical and social issue in industrialised countries.","Schools should provide more physical education classes to improve children's fitness levels.","Developed countries have the highest rates of processed food consumption per capita.","Paediatric doctors are increasingly treating young patients for diet-related conditions."],explanation:"'Childhood obesity' → 'overweight and obese children', 'serious public health concern' → 'growing medical and social issue', 'developed nations' → 'industrialised countries'.",synonyms:["childhood obesity → overweight children","serious → growing","public health concern → medical and social issue","developed nations → industrialised countries"]},
+
+{q:"Students who study abroad gain valuable cross-cultural communication skills.",answer:"Learners who pursue their education in a foreign country acquire important abilities in intercultural interaction.",options:["International students often face difficulties adapting to a new educational system and culture.","Learners who pursue their education in a foreign country acquire important abilities in intercultural interaction.","Language barriers are the most common challenge for students studying in a foreign country.","Studying abroad is an expensive option that is not available to all university students."],explanation:"'Students' → 'learners', 'study abroad' → 'pursue education in a foreign country', 'valuable' → 'important', 'cross-cultural communication skills' → 'abilities in intercultural interaction'.",synonyms:["students → learners","study abroad → pursue education in a foreign country","valuable → important","cross-cultural → intercultural","skills → abilities"]},
+
+{q:"The rise of social media has fundamentally changed the way people communicate with one another.",answer:"The emergence of online social platforms has profoundly transformed how individuals interact.",options:["Many teenagers spend several hours each day scrolling through social media feeds.","The emergence of online social platforms has profoundly transformed how individuals interact.","Smartphone manufacturers have benefited greatly from the growing popularity of social networking apps.","Privacy concerns have led some users to delete their social media accounts entirely."],explanation:"'Rise' → 'emergence', 'social media' → 'online social platforms', 'fundamentally changed' → 'profoundly transformed', 'communicate' → 'interact'.",synonyms:["rise → emergence","social media → online social platforms","fundamentally → profoundly","changed → transformed","communicate → interact"]},
+
+{q:"Many employers now prefer candidates who possess a combination of technical and interpersonal skills.",answer:"A growing number of companies seek workers who demonstrate both practical expertise and the ability to work well with others.",options:["Technical qualifications alone are no longer sufficient to guarantee employment in most industries.","University degrees in technology are among the most sought-after by employers worldwide.","A growing number of companies seek workers who demonstrate both practical expertise and the ability to work well with others.","Human resources departments play a key role in identifying the training needs of employees."],explanation:"'Employers' → 'companies', 'candidates' → 'workers', 'technical skills' → 'practical expertise', 'interpersonal skills' → 'ability to work well with others'.",synonyms:["employers → companies","candidates → workers","technical skills → practical expertise","interpersonal skills → ability to work with others","prefer → seek"]},
+
+{q:"Air pollution in urban areas poses a significant risk to the health of residents.",answer:"The contamination of air in city environments presents a major threat to the wellbeing of people living there.",options:["Governments should introduce stricter emissions regulations for vehicles and factories.","Electric vehicles produce zero direct emissions, making them a cleaner alternative to petrol cars.","The contamination of air in city environments presents a major threat to the wellbeing of people living there.","Air purifiers have become increasingly popular in homes and offices in heavily polluted cities."],explanation:"'Air pollution' → 'contamination of air', 'urban areas' → 'city environments', 'significant risk' → 'major threat', 'health' → 'wellbeing', 'residents' → 'people living there'.",synonyms:["air pollution → contamination of air","urban areas → city environments","significant risk → major threat","health → wellbeing","residents → people living there"]},
+
+{q:"Volunteering provides individuals with an opportunity to contribute to their community while developing new skills.",answer:"Unpaid community work allows people to give back to society and simultaneously build their personal capabilities.",options:["Voluntary organisations depend heavily on the generosity of their members and supporters.","Unpaid community work allows people to give back to society and simultaneously build their personal capabilities.","Many governments provide financial incentives to encourage citizens to participate in volunteer programmes.","Non-governmental organisations often recruit volunteers to assist with humanitarian projects overseas."],explanation:"'Volunteering' → 'unpaid community work', 'contribute to their community' → 'give back to society', 'developing' → 'build', 'skills' → 'personal capabilities'.",synonyms:["volunteering → unpaid community work","contribute → give back","community → society","developing skills → building capabilities"]},
+
+{q:"The rapid growth of e-commerce has had a devastating effect on traditional high street retailers.",answer:"The swift expansion of online shopping has severely damaged brick-and-mortar stores.",options:["Delivery companies have experienced a significant increase in demand due to the popularity of online shopping.","Shopping centres are introducing entertainment facilities to attract more visitors and compete with online retailers.","The swift expansion of online shopping has severely damaged brick-and-mortar stores.","Consumer spending habits change considerably during economic downturns and periods of high inflation."],explanation:"'Rapid growth' → 'swift expansion', 'e-commerce' → 'online shopping', 'devastating effect' → 'severely damaged', 'traditional high street retailers' → 'brick-and-mortar stores'.",synonyms:["rapid growth → swift expansion","e-commerce → online shopping","devastating effect → severely damaged","traditional retailers → brick-and-mortar stores"]},
+
+{q:"Renewable energy sources such as solar and wind power are becoming increasingly cost-effective.",answer:"Sustainable energy alternatives like photovoltaic and wind technology are growing progressively more affordable.",options:["Many governments offer subsidies to households that install solar panels on their properties.","Sustainable energy alternatives like photovoltaic and wind technology are growing progressively more affordable.","Nuclear power remains a controversial energy source despite producing low levels of carbon emissions.","Fossil fuel companies are under increasing pressure to transition to cleaner energy production."],explanation:"'Renewable energy' → 'sustainable energy alternatives', 'solar and wind power' → 'photovoltaic and wind technology', 'cost-effective' → 'affordable'.",synonyms:["renewable → sustainable","solar power → photovoltaic technology","cost-effective → affordable","increasingly → progressively"]},
+
+{q:"The availability of fast food restaurants has contributed to poor dietary habits among the general population.",answer:"The widespread presence of quick-service food outlets has played a role in unhealthy eating patterns across society.",options:["Nutritional labelling on fast food packaging is designed to help consumers make more informed dietary choices.","Cooking at home is generally healthier and more economical than eating out at restaurants.","The widespread presence of quick-service food outlets has played a role in unhealthy eating patterns across society.","Many health authorities recommend limiting the consumption of foods high in fat, salt and sugar."],explanation:"'Fast food restaurants' → 'quick-service food outlets', 'availability' → 'widespread presence', 'poor dietary habits' → 'unhealthy eating patterns', 'general population' → 'across society'.",synonyms:["fast food restaurants → quick-service food outlets","availability → widespread presence","poor dietary habits → unhealthy eating patterns","general population → across society","contributed to → played a role in"]},
+
+{q:"Regular physical activity is one of the most effective ways to prevent chronic illness.",answer:"Consistent exercise is among the most reliable methods for avoiding long-term health conditions.",options:["Sports facilities and gyms are being built in residential areas to make exercise more accessible.","The government should invest in public awareness campaigns about the benefits of regular exercise.","Consistent exercise is among the most reliable methods for avoiding long-term health conditions.","Personal fitness trainers help individuals design exercise programmes suited to their needs and abilities."],explanation:"'Regular physical activity' → 'consistent exercise', 'most effective ways' → 'most reliable methods', 'prevent' → 'avoiding', 'chronic illness' → 'long-term health conditions'.",synonyms:["regular → consistent","physical activity → exercise","effective → reliable","prevent → avoid","chronic illness → long-term health conditions"]},
+
+{q:"Many scientists argue that deforestation is one of the leading causes of climate change.",answer:"Numerous researchers contend that the clearing of forests is a primary driver of global warming.",options:["Replanting trees in deforested areas is an important strategy for restoring biodiversity.","Numerous researchers contend that the clearing of forests is a primary driver of global warming.","Carbon offsetting programmes allow companies to compensate for their emissions by funding tree-planting.","Indigenous communities living in rainforests have a deep knowledge of local plant and animal species."],explanation:"'Scientists' → 'researchers', 'argue' → 'contend', 'deforestation' → 'clearing of forests', 'leading causes' → 'primary driver', 'climate change' → 'global warming'.",synonyms:["scientists → researchers","argue → contend","deforestation → clearing of forests","leading cause → primary driver","climate change → global warming"]},
+
+{q:"Young people today face far greater financial pressures than previous generations.",answer:"Contemporary youth encounter significantly more economic challenges than those who came before them.",options:["Student loan debt is a significant burden for many graduates trying to establish themselves financially.","Contemporary youth encounter significantly more economic challenges than those who came before them.","Rising house prices make it extremely difficult for young adults to get onto the property ladder.","Governments should do more to support young people transitioning from education into the workforce."],explanation:"'Young people today' → 'contemporary youth', 'far greater' → 'significantly more', 'financial pressures' → 'economic challenges', 'previous generations' → 'those who came before them'.",synonyms:["young people → contemporary youth","far greater → significantly more","financial pressures → economic challenges","previous generations → those who came before them"]},
+
+{q:"Access to quality healthcare should be guaranteed to all citizens regardless of their income.",answer:"Every member of society deserves the right to receive high-standard medical treatment, irrespective of their financial situation.",options:["Private healthcare systems often provide faster treatment and more specialised services than public alternatives.","Every member of society deserves the right to receive high-standard medical treatment, irrespective of their financial situation.","Many countries are struggling to fund their public health services due to aging populations and rising costs.","Preventive healthcare programmes can reduce the long-term burden on hospitals and emergency services."],explanation:"'Access to quality healthcare' → 'receive high-standard medical treatment', 'guaranteed to all citizens' → 'every member of society', 'regardless of income' → 'irrespective of financial situation'.",synonyms:["quality healthcare → high-standard medical treatment","all citizens → every member of society","guaranteed → deserves the right to","regardless of → irrespective of","income → financial situation"]},
+
+{q:"The internet has made it possible for people to access information on virtually any topic instantly.",answer:"Online technology has enabled individuals to retrieve data and knowledge on almost any subject within moments.",options:["Misinformation and fake news spread rapidly through online platforms and social media networks.","Digital literacy is an essential skill for people of all ages in the modern connected world.","Online technology has enabled individuals to retrieve data and knowledge on almost any subject within moments.","Children should be taught how to evaluate the reliability of online sources from an early age."],explanation:"'The internet' → 'online technology', 'access information' → 'retrieve data and knowledge', 'virtually any topic' → 'almost any subject', 'instantly' → 'within moments'.",synonyms:["internet → online technology","access → retrieve","information → data and knowledge","virtually any topic → almost any subject","instantly → within moments"]},
+
+{q:"Globalisation has accelerated the spread of Western cultural values to other parts of the world.",answer:"The process of global integration has hastened the transmission of Western ideals and norms across different regions.",options:["Some critics argue that globalisation has undermined local traditions and indigenous ways of life.","The process of global integration has hastened the transmission of Western ideals and norms across different regions.","International trade agreements have opened up new markets for businesses in both developed and developing countries.","Western popular culture is distributed globally through films, music, television and the internet."],explanation:"'Globalisation' → 'process of global integration', 'accelerated' → 'hastened', 'spread' → 'transmission', 'Western cultural values' → 'Western ideals and norms'.",synonyms:["globalisation → global integration","accelerated → hastened","spread → transmission","cultural values → ideals and norms","other parts of the world → different regions"]},
+
+{q:"A lack of affordable housing is forcing many families to live in overcrowded or substandard conditions.",answer:"The shortage of reasonably priced accommodation is compelling numerous households to reside in cramped or inadequate dwellings.",options:["Property investors purchasing multiple homes have been blamed for contributing to the housing shortage.","Government-funded social housing programmes aim to provide affordable accommodation for low-income families.","The shortage of reasonably priced accommodation is compelling numerous households to reside in cramped or inadequate dwellings.","Rising rents in major cities are pushing lower-income residents out of urban areas."],explanation:"'Lack of affordable housing' → 'shortage of reasonably priced accommodation', 'forcing' → 'compelling', 'families' → 'households', 'overcrowded or substandard' → 'cramped or inadequate'.",synonyms:["lack → shortage","affordable housing → reasonably priced accommodation","forcing → compelling","families → households","overcrowded → cramped","substandard → inadequate"]},
+
+{q:"Space exploration has led to numerous technological innovations that benefit everyday life on Earth.",answer:"Research and missions beyond Earth's atmosphere have generated many advances that improve daily human existence.",options:["The cost of space exploration programmes is enormous and could be better spent solving problems on Earth.","International cooperation between space agencies has led to significant scientific discoveries.","Research and missions beyond Earth's atmosphere have generated many advances that improve daily human existence.","Private companies are increasingly investing in space technology and commercial space travel."],explanation:"'Space exploration' → 'research and missions beyond Earth's atmosphere', 'technological innovations' → 'advances', 'benefit everyday life' → 'improve daily human existence'.",synonyms:["space exploration → research beyond Earth's atmosphere","led to → generated","technological innovations → advances","benefit → improve","everyday life → daily human existence"]},
+
+{q:"Mental health issues are becoming more prevalent among young people worldwide.",correct_idx:1,answer:"Psychological and emotional problems are increasingly common amongst the younger generation across the globe.",options:["Governments should allocate more funding to mental health services to meet growing demand.","Psychological and emotional problems are increasingly common amongst the younger generation across the globe.","Stigma surrounding mental health remains a significant barrier to people seeking professional help.","Schools are introducing wellbeing programmes to support students experiencing anxiety and stress."],explanation:"'Mental health issues' → 'psychological and emotional problems', 'more prevalent' → 'increasingly common', 'young people' → 'the younger generation', 'worldwide' → 'across the globe'.",synonyms:["mental health issues → psychological and emotional problems","more prevalent → increasingly common","young people → younger generation","worldwide → across the globe"]},
+
+{q:"Plastic waste in the world's oceans is causing irreversible damage to marine ecosystems.",answer:"The accumulation of plastic refuse in global seas is inflicting permanent harm on underwater habitats and wildlife.",options:["Many countries have introduced bans on single-use plastics such as bags, straws and cutlery.","Microplastics have been found in the food chain, raising concerns about their impact on human health.","The accumulation of plastic refuse in global seas is inflicting permanent harm on underwater habitats and wildlife.","Beach clean-up campaigns are organised by environmental groups in coastal communities worldwide."],explanation:"'Plastic waste' → 'plastic refuse', 'world's oceans' → 'global seas', 'irreversible damage' → 'permanent harm', 'marine ecosystems' → 'underwater habitats and wildlife'.",synonyms:["plastic waste → plastic refuse","oceans → global seas","irreversible damage → permanent harm","marine ecosystems → underwater habitats and wildlife","causing → inflicting"]},
+
+{q:"Higher education has become increasingly expensive, making it inaccessible to students from low-income backgrounds.",answer:"The cost of university study has risen considerably, placing it out of reach for those from disadvantaged economic circumstances.",options:["Scholarship schemes and grants are available to help talented students from low-income families attend university.","The cost of university study has risen considerably, placing it out of reach for those from disadvantaged economic circumstances.","Online learning platforms offer free or low-cost alternatives to traditional university qualifications.","Many graduates find that their earnings do not justify the financial cost of their degree."],explanation:"'Higher education' → 'university study', 'increasingly expensive' → 'risen considerably', 'inaccessible' → 'out of reach', 'low-income backgrounds' → 'disadvantaged economic circumstances'.",synonyms:["higher education → university study","increasingly expensive → risen considerably","inaccessible → out of reach","low-income backgrounds → disadvantaged economic circumstances"]},
+
+{q:"Reading fiction regularly has been shown to improve empathy and emotional intelligence.",answer:"Frequent engagement with literary works of imagination has been found to enhance one's ability to understand and share the feelings of others.",options:["Libraries are vital community resources that provide free access to books and educational materials.","Frequent engagement with literary works of imagination has been found to enhance one's ability to understand and share the feelings of others.","Many schools have reduced the time devoted to reading in favour of STEM subjects.","Digital reading devices have made it more convenient for people to access and carry large collections of books."],explanation:"'Reading fiction regularly' → 'frequent engagement with literary works', 'improve' → 'enhance', 'empathy and emotional intelligence' → 'ability to understand and share the feelings of others'.",synonyms:["reading fiction → engaging with literary works","regularly → frequently","improve → enhance","empathy → ability to understand feelings","emotional intelligence → emotional awareness"]},
+
+{q:"The ageing population is placing unprecedented strain on pension and healthcare systems.",answer:"The growing proportion of elderly people in society is putting extraordinary pressure on retirement funding and medical services.",options:["Raising the retirement age has been proposed as one way to address the financial challenges of an ageing population.","The growing proportion of elderly people in society is putting extraordinary pressure on retirement funding and medical services.","Many elderly people continue to work beyond retirement age, contributing to the economy and tax base.","Technological innovations in healthcare are helping older people to live more independently for longer."],explanation:"'Ageing population' → 'growing proportion of elderly people', 'unprecedented strain' → 'extraordinary pressure', 'pension systems' → 'retirement funding', 'healthcare systems' → 'medical services'.",synonyms:["ageing population → growing proportion of elderly people","unprecedented strain → extraordinary pressure","pension systems → retirement funding","healthcare systems → medical services"]},
+
+{q:"Urbanisation is transforming rural landscapes and threatening traditional ways of life.",answer:"The expansion of cities is reshaping the countryside and endangering long-established customs and livelihoods.",options:["Rural tourism has become an important source of income for farming communities in many countries.","The expansion of cities is reshaping the countryside and endangering long-established customs and livelihoods.","Agricultural subsidies help protect farming communities from the economic pressures of global food markets.","Land-use planning regulations control where and how buildings can be constructed in rural areas."],explanation:"'Urbanisation' → 'expansion of cities', 'transforming' → 'reshaping', 'rural landscapes' → 'the countryside', 'threatening' → 'endangering', 'traditional ways of life' → 'long-established customs and livelihoods'.",synonyms:["urbanisation → expansion of cities","transforming → reshaping","rural landscapes → the countryside","threatening → endangering","traditional ways of life → long-established customs"]},
+
+{q:"Bilingual children have been found to have better problem-solving abilities than their monolingual peers.",answer:"Young people who speak two languages have been shown to demonstrate superior cognitive and analytical capabilities compared to those who know only one language.",options:["Encouraging children to learn a second language from an early age can have significant long-term benefits.","Immersion in a second language environment is widely regarded as the most effective method of language learning.","Young people who speak two languages have been shown to demonstrate superior cognitive and analytical capabilities compared to those who know only one language.","Some researchers argue that the cognitive benefits of bilingualism have been overstated in previous studies."],explanation:"'Bilingual children' → 'young people who speak two languages', 'better' → 'superior', 'problem-solving abilities' → 'cognitive and analytical capabilities', 'monolingual peers' → 'those who know only one language'.",synonyms:["bilingual → speaking two languages","better → superior","problem-solving abilities → cognitive capabilities","monolingual → knowing only one language"]},
+
+{q:"Automation and artificial intelligence are expected to make many current jobs obsolete.",answer:"Technological advancement through robotics and machine intelligence is anticipated to render numerous existing occupations redundant.",options:["Governments should invest in retraining programmes to help workers whose jobs are displaced by automation.","New technologies have always created new employment opportunities, even when they eliminate old ones.","Technological advancement through robotics and machine intelligence is anticipated to render numerous existing occupations redundant.","The ethical implications of artificial intelligence are being debated by researchers and policymakers worldwide."],explanation:"'Automation and AI' → 'robotics and machine intelligence', 'expected' → 'anticipated', 'make obsolete' → 'render redundant', 'current jobs' → 'existing occupations'.",synonyms:["automation → robotics","artificial intelligence → machine intelligence","expected → anticipated","make obsolete → render redundant","current jobs → existing occupations"]},
+
+{q:"Gender equality in the workplace remains a significant challenge in many industries.",answer:"Achieving equal treatment and opportunities for men and women in professional settings continues to be a major obstacle in numerous sectors.",options:["Many companies now publish gender pay gap reports as part of their transparency and accountability commitments.","Achieving equal treatment and opportunities for men and women in professional settings continues to be a major obstacle in numerous sectors.","Women continue to be underrepresented in senior management and executive positions across many industries.","Parental leave policies can play an important role in promoting a more equal division of childcare responsibilities."],explanation:"'Gender equality' → 'equal treatment and opportunities for men and women', 'workplace' → 'professional settings', 'significant challenge' → 'major obstacle', 'many industries' → 'numerous sectors'.",synonyms:["gender equality → equal treatment for men and women","workplace → professional settings","significant challenge → major obstacle","many industries → numerous sectors"]},
+
+{q:"Cultural heritage sites around the world are at risk of destruction due to climate change and human activity.",answer:"Historically significant locations globally face the threat of being lost as a result of environmental shifts and the impact of people.",options:["International organisations such as UNESCO work to protect and preserve world heritage sites.","Historically significant locations globally face the threat of being lost as a result of environmental shifts and the impact of people.","Overtourism is causing physical damage to some of the world's most popular historical and natural sites.","Investment in the restoration of cultural heritage sites creates jobs and stimulates local economies."],explanation:"'Cultural heritage sites' → 'historically significant locations', 'at risk of destruction' → 'face the threat of being lost', 'climate change' → 'environmental shifts', 'human activity' → 'impact of people'.",synonyms:["cultural heritage sites → historically significant locations","at risk of destruction → face threat of being lost","climate change → environmental shifts","human activity → impact of people"]},
+
+{q:"The media plays a powerful role in shaping public opinion on political and social issues.",answer:"News organisations and broadcasting outlets exert considerable influence over how the general public perceives political and societal matters.",options:["Social media has empowered ordinary citizens to challenge traditional media narratives and share alternative viewpoints.","News organisations and broadcasting outlets exert considerable influence over how the general public perceives political and societal matters.","Media literacy programmes help people critically evaluate the news and information they consume.","The concentration of media ownership in the hands of a few corporations raises concerns about bias and plurality."],explanation:"'The media' → 'news organisations and broadcasting outlets', 'powerful role' → 'considerable influence', 'shaping public opinion' → 'how the general public perceives', 'social issues' → 'societal matters'.",synonyms:["media → news organisations","powerful role → considerable influence","shaping → influencing / how perceived","public opinion → general public perception","social issues → societal matters"]},
+
+{q:"Sport brings people together and promotes values such as teamwork, discipline and fair play.",answer:"Athletic activities unite individuals and foster qualities including cooperation, self-control and respect for rules.",options:["Professional sports leagues generate enormous revenues from broadcasting rights and sponsorship deals.","Competitive sport has been criticised for placing too much emphasis on winning at the expense of enjoyment.","Athletic activities unite individuals and foster qualities including cooperation, self-control and respect for rules.","Physical education in schools encourages students to develop lifelong healthy habits and sports skills."],explanation:"'Sport' → 'athletic activities', 'brings people together' → 'unite individuals', 'teamwork' → 'cooperation', 'discipline' → 'self-control', 'fair play' → 'respect for rules'.",synonyms:["sport → athletic activities","brings together → unites","teamwork → cooperation","discipline → self-control","fair play → respect for rules"]}
+];
+
+/* ════════════════════════════════════════════
+   APP STATE (localStorage backed)
+════════════════════════════════════════════ */
+function loadState(){ try{return JSON.parse(localStorage.getItem('ielts_master_state'))||{};}catch(e){return{};} }
+function saveState(s){ try{localStorage.setItem('ielts_master_state',JSON.stringify(s));}catch(e){} }
+let STATE = loadState();
+// STATE.catResults[catIdx] = { questions:[], score, maxScore, done }
+// STATE.bonusResults = { questions:[], score, done }
+if(!STATE.catResults) STATE.catResults={};
+if(!STATE.bonusResults) STATE.bonusResults={};
+
+/* current quiz session */
+let CQ = {}; // { type:'cambridge'|'bonus', catIdx, qList, qIndex, score, selectedOpts, submitted }
+
+/* ════════════════════════════════════════════
+   PAGE ROUTING
+════════════════════════════════════════════ */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active-nav'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name)?.classList.add('active-nav');
+  window.scrollTo(0,0);
+  if(name==='cambridge') buildCatGrid();
+  if(name==='results') buildResults();
+  if(name==='bonus') buildBonusPage();
+  updateResultsBadge();
+}
+function updateResultsBadge(){
+  const hasResults=Object.keys(STATE.catResults).length>0||STATE.bonusResults.done;
+  document.getElementById('resultsBadge').style.display=hasResults?'block':'none';
+}
+
+/* ════════════════════════════════════════════
+   CAMBRIDGE CATEGORY GRID
+════════════════════════════════════════════ */
+function buildCatGrid(){
+  const grid=document.getElementById('catGrid');
+  grid.innerHTML='';
+  CATS.forEach((c,i)=>{
+    const res=STATE.catResults[i];
+    let statusHtml='';
+    if(res&&res.done){
+      const pct=Math.round((res.score/res.maxScore)*100);
+      statusHtml=`<span class="cc-status done">${pct}% — Completed</span>`;
+    } else if(res&&res.qIndex>0){
+      statusHtml=`<span class="cc-status partial">In progress</span>`;
+    } else {
+      statusHtml=`<span class="cc-status notdone">Not started</span>`;
+    }
+    const card=document.createElement('div');
+    card.className='cat-card';
+    card.innerHTML=`
+      <div class="cc-stripe" style="background:${c.color}"></div>
+      <div class="cc-num" style="color:${c.color}">Category ${i+1}</div>
+      <div class="cc-name">${c.name}</div>
+      <div class="cc-desc">${c.desc}</div>
+      <div class="cc-footer">
+        <div class="cc-qcount">${c.qCount} questions · 2 correct per Q</div>
+        ${statusHtml}
+      </div>`;
+    card.onclick=()=>startCambridgeCategory(i);
+    grid.appendChild(card);
+  });
+}
+
+/* ════════════════════════════════════════════
+   START CAMBRIDGE CATEGORY
+════════════════════════════════════════════ */
+function startCambridgeCategory(catIdx){
+  const start=CAT_BOUNDARIES[catIdx], end=CAT_BOUNDARIES[catIdx+1];
+  const qList=QUESTIONS.slice(start,end);
+  CQ={type:'cambridge',catIdx,qList,qIndex:0,score:0,selectedOpts:[],submitted:false,sessionResults:[]};
+  // reset category state
+  STATE.catResults[catIdx]={questions:[],score:0,maxScore:qList.length*2,done:false,qIndex:0};
+  saveState();
+  showPage('quiz');
+  setupQuizTopbar();
+  renderCambridgeQuestion();
+}
+
+function exitQuiz(){
+  if(CQ.type==='cambridge') showPage('cambridge');
+  else showPage('bonus');
+}
+
+function setupQuizTopbar(){
+  const c=CATS[CQ.catIdx]||{name:'Bonus Practice',color:'#6d28d9'};
+  document.getElementById('qtbCat').textContent=CQ.type==='cambridge'?c.name:'Bonus Paraphrasing Practice';
+  document.getElementById('qtbCat').style.color=CQ.type==='cambridge'?c.color:'#6d28d9';
+  updateQuizTopbar();
+}
+function updateQuizTopbar(){
+  const total=CQ.qList.length;
+  const pct=Math.round((CQ.qIndex/total)*100);
+  document.getElementById('qtbFill').style.width=pct+'%';
+  document.getElementById('qtbNums').textContent=`${CQ.qIndex} / ${total}`;
+  document.getElementById('qtbScore').textContent=CQ.score;
+}
+
+/* ════════════════════════════════════════════
+   CAMBRIDGE QUIZ RENDER
+════════════════════════════════════════════ */
+function renderCambridgeQuestion(){
+  if(CQ.qIndex>=CQ.qList.length){ showCatEnd(); return; }
+  CQ.submitted=false; CQ.selectedOpts=[];
+  updateQuizTopbar();
+  const q=CQ.qList[CQ.qIndex];
+  const c=CATS[CQ.catIdx];
+  const body=document.getElementById('quizBody');
+  const opts=[...q.correct,...q.distractors]; shuffle(opts);
+  const letters=['A','B','C','D','E','F'];
+  body.innerHTML=`
+    <div class="q-meta-row fade-in">
+      <div class="q-num-label">Question ${CQ.qIndex+1} of ${CQ.qList.length}</div>
+      <span class="q-type-badge" style="background:${c.colorBg};color:${c.color};">${c.short}</span>
+    </div>
+    <div class="q-card">
+      <div class="q-card-label">Original Cambridge IELTS Statement</div>
+      <div class="q-statement">${q.statement}</div>
+      <div class="q-instruction">Select <strong>exactly two</strong> correct paraphrases from the six options below.</div>
+    </div>
+    <div class="opts-list" id="optsList">
+      ${opts.map((o,i)=>`<button class="opt-btn" data-text="${escHtml(o)}" onclick="toggleCamOpt(this,'${escHtml(o)}')">
+        <span class="opt-letter">${letters[i]}</span>
+        <span style="flex:1">${o}</span>
+        <span class="opt-check">✓</span>
+      </button>`).join('')}
+    </div>
+    <div class="sel-note" id="selNote">0 of 2 selected</div>
+    <div class="feedback-box" id="feedbackBox"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnSubmit" onclick="submitCambridgeAnswer()">Check answers</button>
+      <button class="btn btn-secondary hidden" id="btnNext" onclick="nextCambridgeQuestion()">Next →</button>
+    </div>`;
+}
+
+function escHtml(s){ return s.replace(/'/g,"&#39;").replace(/"/g,"&quot;"); }
+
+function toggleCamOpt(btn, text){
+  if(CQ.submitted) return;
+  const idx=CQ.selectedOpts.indexOf(text);
+  if(idx>-1){ CQ.selectedOpts.splice(idx,1); btn.classList.remove('selected'); }
+  else {
+    if(CQ.selectedOpts.length>=2) return;
+    CQ.selectedOpts.push(text); btn.classList.add('selected');
+  }
+  document.getElementById('selNote').textContent=`${CQ.selectedOpts.length} of 2 selected`;
+}
+
+function submitCambridgeAnswer(){
+  if(CQ.selectedOpts.length<2){ alert('Please select exactly 2 answers before checking.'); return; }
+  CQ.submitted=true;
+  const q=CQ.qList[CQ.qIndex];
+  const correctSet=new Set(q.correct);
+  let got=CQ.selectedOpts.filter(t=>correctSet.has(t)).length;
+  const pts=got===2?2:got===1?1:0;
+  CQ.score+=pts;
+
+  document.querySelectorAll('.opt-btn').forEach(btn=>{
+    btn.disabled=true;
+    const t=btn.dataset.text;
+    const isCor=correctSet.has(t), wasSel=CQ.selectedOpts.includes(t);
+    btn.classList.remove('selected');
+    if(wasSel&&isCor) btn.classList.add('correct');
+    else if(wasSel&&!isCor) btn.classList.add('wrong');
+    else if(!wasSel&&isCor) btn.classList.add('reveal');
+  });
+
+  const fb=document.getElementById('feedbackBox');
+  let msg='', cls='';
+  if(got===2){ msg=`<strong>✓ Both correct!</strong> ${q.explanation}`; cls='correct'; }
+  else if(got===1){ msg=`<strong>◑ One correct.</strong> ${q.explanation}`; cls='partial'; }
+  else { msg=`<strong>✗ Neither was correct.</strong> ${q.explanation}`; cls='wrong'; }
+  fb.innerHTML=`<div>${msg}</div><div style="margin-top:10px;font-size:12px;color:var(--ink3)"><strong>Key synonyms:</strong> ${q.synonyms.map(s=>`<span style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);padding:2px 8px;border-radius:100px;font-size:11px;margin-right:4px">${s}</span>`).join('')}</div>`;
+  fb.className=`feedback-box show ${cls}`;
+
+  // save to state
+  const catRes=STATE.catResults[CQ.catIdx];
+  catRes.questions.push({qIndex:CQ.qIndex,qData:q,got,pts,selectedOpts:[...CQ.selectedOpts]});
+  catRes.score+=pts; catRes.qIndex=CQ.qIndex+1;
+  saveState();
+
+  updateQuizTopbar();
+  document.getElementById('btnSubmit').classList.add('hidden');
+  document.getElementById('btnNext').classList.remove('hidden');
+  const isLast=CQ.qIndex===CQ.qList.length-1;
+  document.getElementById('btnNext').textContent=isLast?'See category results →':'Next →';
+}
+
+function nextCambridgeQuestion(){
+  CQ.qIndex++;
+  if(CQ.qIndex>=CQ.qList.length) showCatEnd();
+  else renderCambridgeQuestion();
+}
+
+/* ════════════════════════════════════════════
+   CATEGORY END SCREEN
+════════════════════════════════════════════ */
+function showCatEnd(){
+  const catRes=STATE.catResults[CQ.catIdx];
+  catRes.done=true; saveState();
+  const c=CATS[CQ.catIdx];
+  const score=catRes.score, max=catRes.maxScore;
+  const pct=Math.round((score/max)*100);
+  const full=catRes.questions.filter(r=>r.got===2).length;
+  const partial=catRes.questions.filter(r=>r.got===1).length;
+  const wrong=catRes.questions.filter(r=>r.got===0).length;
+  let title='', msg='';
+  if(pct>=85){title='Excellent!';msg='Outstanding paraphrasing ability demonstrated. Your vocabulary range is at a high Band level.';}
+  else if(pct>=65){title='Good work!';msg='A solid result. Review the questions where you selected distractors to improve further.';}
+  else if(pct>=45){title='Keep practising.';msg='Focus on synonym substitution and making sure no extra information is added to the paraphrase.';}
+  else{title='More practice needed.';msg='Study how to replace key words with synonyms and restructure sentences while keeping the original meaning.';}
+
+  document.getElementById('quizBody').innerHTML=`
+    <div class="cat-end-card">
+      <div class="cat-end-ring" style="border-color:${c.color};box-shadow:0 0 0 12px ${c.colorBg}">
+        <div style="font-family:'Playfair Display',serif;font-size:28px;color:${c.color};font-weight:700">${pct}%</div>
+        <div style="font-size:11px;color:var(--ink3)">accuracy</div>
+      </div>
+      <div class="cat-end-title">${title}</div>
+      <div style="font-size:12px;color:${c.color};font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">${c.name}</div>
+      <div class="cat-end-msg">${msg}</div>
+      <div class="cat-end-stats">
+        <div class="ces-box"><div class="ces-n">${score}</div><div class="ces-l">Points</div></div>
+        <div class="ces-box"><div class="ces-n">${max}</div><div class="ces-l">Maximum</div></div>
+        <div class="ces-box"><div class="ces-n">${full}</div><div class="ces-l">Both correct</div></div>
+        <div class="ces-box"><div class="ces-n">${partial}</div><div class="ces-l">Partial</div></div>
+        <div class="ces-box"><div class="ces-n">${wrong}</div><div class="ces-l">Incorrect</div></div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-primary" onclick="showPage('results')">View detailed review →</button>
+        <button class="btn btn-ghost" onclick="showPage('cambridge')">Choose another category</button>
+        <button class="btn btn-ghost" onclick="startCambridgeCategory(${CQ.catIdx})">Retry this category</button>
+      </div>
+    </div>`;
+  updateResultsBadge();
+}
+
+/* ════════════════════════════════════════════
+   RESULTS PAGE
+════════════════════════════════════════════ */
+function buildResults(){
+  const tabs=document.getElementById('resultsTabs');
+  const contents=document.getElementById('resultsTabContents');
+  const tabNames=['Overview',...CATS.map(c=>c.short),'Bonus'];
+  tabs.innerHTML=''; contents.innerHTML='';
+
+  tabNames.forEach((name,i)=>{
+    const tab=document.createElement('button');
+    tab.className='rtab'+(i===0?' active-tab':'');
+    tab.textContent=name;
+    tab.onclick=()=>switchResultsTab(i);
+    tabs.appendChild(tab);
+
+    const content=document.createElement('div');
+    content.className='results-tab-content'+(i===0?' active-tab-content':'');
+    content.id=`rtab-content-${i}`;
+    if(i===0) content.innerHTML=buildOverviewTab();
+    else if(i<=5) content.innerHTML=buildCatReviewTab(i-1);
+    else content.innerHTML=buildBonusReviewTab();
+    contents.appendChild(content);
+  });
+}
+
+function switchResultsTab(idx){
+  document.querySelectorAll('.rtab').forEach((t,i)=>t.classList.toggle('active-tab',i===idx));
+  document.querySelectorAll('.results-tab-content').forEach((c,i)=>c.classList.toggle('active-tab-content',i===idx));
+}
+
+function buildOverviewTab(){
+  const hasAny=Object.keys(STATE.catResults).length>0||STATE.bonusResults.done;
+  if(!hasAny) return `<div class="empty-state"><div class="es-icon">📋</div><h3>No results yet</h3><p>Complete some practice questions to see your results here.</p></div>`;
+  let html='<div class="overview-grid">';
+  CATS.forEach((c,i)=>{
+    const res=STATE.catResults[i];
+    if(!res||!res.done){ html+=`<div class="ov-card"><div class="ov-name" style="color:${c.color}">${c.name}</div><div style="font-size:13px;color:var(--ink3)">Not completed</div></div>`; return; }
+    const pct=Math.round((res.score/res.maxScore)*100);
+    html+=`<div class="ov-card">
+      <div class="ov-name" style="color:${c.color}">${c.name}</div>
+      <div class="ov-score"><span class="big">${res.score}</span><span class="of">/ ${res.maxScore}</span></div>
+      <div class="ov-bar-wrap"><div class="ov-bar" style="width:${pct}%;background:${c.color}"></div></div>
+      <div class="ov-pct">${pct}% accuracy</div>
+    </div>`;
+  });
+  if(STATE.bonusResults.done){
+    const br=STATE.bonusResults;
+    const pct=Math.round((br.score/br.total)*100);
+    html+=`<div class="ov-card">
+      <div class="ov-name" style="color:#6d28d9">Bonus Practice</div>
+      <div class="ov-score"><span class="big">${br.score}</span><span class="of">/ ${br.total}</span></div>
+      <div class="ov-bar-wrap"><div class="ov-bar" style="width:${pct}%;background:#6d28d9"></div></div>
+      <div class="ov-pct">${pct}% accuracy</div>
+    </div>`;
+  }
+  html+='</div>';
+  return html;
+}
+
+function buildCatReviewTab(catIdx){
+  const res=STATE.catResults[catIdx];
+  const c=CATS[catIdx];
+  if(!res||!res.done) return `<div class="empty-state"><div class="es-icon">📖</div><h3>${c.name}</h3><p>You haven't completed this category yet. <a href="#" onclick="startCambridgeCategory(${catIdx});return false;" style="color:${c.color}">Start now →</a></p></div>`;
+  let html=`<div class="review-section"><h3 style="color:${c.color}">${c.name} — Question Review</h3>`;
+  res.questions.forEach((qr,i)=>{
+    const q=qr.qData;
+    const dotCls=qr.got===2?'full':qr.got===1?'half':'none';
+    const badgeLabel=qr.got===2?'Both correct ✓':qr.got===1?'1 of 2 correct':'Incorrect ✗';
+    const badgeCls=qr.got===2?'full':qr.got===1?'half':'none';
+    html+=`<div class="rev-card">
+      <div class="rev-card-header">
+        <div class="rev-dot ${dotCls}"></div>
+        <div style="flex:1"><div class="rev-q-num">Q${i+1}</div><div class="rev-statement">${q.statement}</div></div>
+        <span class="rev-result-badge ${badgeCls}">${badgeLabel}</span>
+      </div>
+      <div class="rev-correct-opts">
+        <div class="rev-co-label">Correct paraphrases</div>
+        ${q.correct.map(co=>`<div class="rev-co-item"><span class="co-check">✓</span><span>${co}</span></div>`).join('')}
+      </div>
+      <div class="rev-explanation-box">
+        <div class="exp-title">Why these are correct paraphrases</div>
+        <div>${q.explanation}</div>
+        <div class="rev-synonyms">${(q.synonyms||[]).map(s=>`<span class="syn-pair">${s}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+
+function buildBonusReviewTab(){
+  const br=STATE.bonusResults;
+  if(!br.done) return `<div class="empty-state"><div class="es-icon">✏️</div><h3>Bonus Practice</h3><p>You haven't completed the bonus practice yet. <a href="#" onclick="showPage('bonus');return false;" style="color:#6d28d9">Start now →</a></p></div>`;
+  let html='<div class="review-section"><h3 style="color:#6d28d9">Bonus Paraphrasing — Question Review</h3>';
+  (br.questions||[]).forEach((qr,i)=>{
+    const q=BONUS_QUESTIONS[qr.qIdx];
+    const dotCls=qr.correct?'full':'none';
+    html+=`<div class="rev-card">
+      <div class="rev-card-header">
+        <div class="rev-dot ${dotCls}"></div>
+        <div style="flex:1"><div class="rev-q-num">Q${i+1}</div><div class="rev-statement">${q.q}</div></div>
+        <span class="rev-result-badge ${dotCls}">${qr.correct?'Correct ✓':'Incorrect ✗'}</span>
+      </div>
+      <div class="rev-correct-opts">
+        <div class="rev-co-label">Correct paraphrase</div>
+        <div class="rev-co-item"><span class="co-check">✓</span><span>${q.answer}</span></div>
+      </div>
+      <div class="rev-explanation-box">
+        <div class="exp-title">Paraphrasing technique</div>
+        <div>${q.explanation}</div>
+        <div class="rev-synonyms">${(q.synonyms||[]).map(s=>`<span class="syn-pair">${s}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+
+/* ════════════════════════════════════════════
+   BONUS PRACTICE PAGE
+════════════════════════════════════════════ */
+let BQ = { qIndex:0, score:0, submitted:false, done:false, sessionResults:[] };
+
+function buildBonusPage(){
+  BQ={qIndex:0,score:0,submitted:false,done:false,sessionResults:[]};
+  STATE.bonusResults={questions:[],score:0,total:BONUS_QUESTIONS.length,done:false};
+  saveState();
+  renderBonusQuestion();
+}
+
+function renderBonusQuestion(){
+  if(BQ.qIndex>=BONUS_QUESTIONS.length){ showBonusResults(); return; }
+  BQ.submitted=false;
+  const q=BONUS_QUESTIONS[BQ.qIndex];
+  const pct=Math.round((BQ.qIndex/BONUS_QUESTIONS.length)*100);
+  const opts=[...q.options]; shuffle(opts);
+  const letters=['A','B','C','D'];
+  const wrap=document.getElementById('bonusWrap');
+  wrap.innerHTML=`
+    <div class="bonus-header fade-up">
+      <h1>Bonus Paraphrasing Practice</h1>
+      <p>Choose the single best paraphrase for each statement. 30 questions covering a wide range of IELTS vocabulary.</p>
+    </div>
+    <div class="bonus-progress-wrap">
+      <div class="bonus-prog-track"><div class="bonus-prog-fill" style="width:${pct}%"></div></div>
+      <div class="bonus-prog-text">${BQ.qIndex} / ${BONUS_QUESTIONS.length}</div>
+      <span class="bonus-score-badge">Score: ${BQ.score}</span>
+    </div>
+    <div class="q-meta-row fade-in">
+      <div class="q-num-label">Question ${BQ.qIndex+1} of ${BONUS_QUESTIONS.length}</div>
+      <span class="q-type-badge" style="background:#f5f3ff;color:#6d28d9;">Bonus Practice</span>
+    </div>
+    <div class="q-card">
+      <div class="q-card-label">Statement to paraphrase</div>
+      <div class="q-statement">${q.q}</div>
+      <div class="q-instruction">Choose the <strong>one best paraphrase</strong> from the four options below.</div>
+    </div>
+    <div class="opts-list" id="bonusOptsList">
+      ${opts.map((o,i)=>`<button class="opt-btn" data-text="${escHtml(o)}" onclick="selectBonusOpt(this,'${escHtml(o)}')">
+        <span class="opt-letter">${letters[i]}</span>
+        <span style="flex:1">${o}</span>
+        <span class="opt-check">✓</span>
+      </button>`).join('')}
+    </div>
+    <div class="feedback-box" id="bonusFeedback"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary hidden" id="bonusBtnNext" onclick="nextBonusQuestion()">Next →</button>
+    </div>`;
+}
+
+function selectBonusOpt(btn, text){
+  if(BQ.submitted) return;
+  BQ.submitted=true;
+  const q=BONUS_QUESTIONS[BQ.qIndex];
+  const isCorrect=(text===q.answer);
+  if(isCorrect) BQ.score++;
+  document.querySelectorAll('#bonusOptsList .opt-btn').forEach(b=>{
+    b.disabled=true;
+    const t=b.dataset.text;
+    if(t===text && isCorrect) b.classList.add('bonus-correct');
+    else if(t===text && !isCorrect) b.classList.add('bonus-wrong');
+    if(t===q.answer && !isCorrect) b.classList.add('bonus-reveal');
+    b.classList.remove('selected');
+  });
+  const fb=document.getElementById('bonusFeedback');
+  if(isCorrect){
+    fb.innerHTML=`<strong>✓ Correct!</strong> ${q.explanation}<div style="margin-top:9px">${(q.synonyms||[]).map(s=>`<span style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);padding:2px 8px;border-radius:100px;font-size:11px;margin-right:4px">${s}</span>`).join('')}</div>`;
+    fb.className='feedback-box show bonus-correct-fb';
+  } else {
+    fb.innerHTML=`<strong>✗ Incorrect.</strong> ${q.explanation}<div style="margin-top:9px">${(q.synonyms||[]).map(s=>`<span style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);padding:2px 8px;border-radius:100px;font-size:11px;margin-right:4px">${s}</span>`).join('')}</div>`;
+    fb.className='feedback-box show bonus-wrong-fb';
+  }
+  STATE.bonusResults.questions.push({qIdx:BQ.qIndex,correct:isCorrect,chosen:text});
+  STATE.bonusResults.score=BQ.score;
+  saveState();
+  const isLast=BQ.qIndex===BONUS_QUESTIONS.length-1;
+  const nextBtn=document.getElementById('bonusBtnNext');
+  nextBtn.classList.remove('hidden');
+  nextBtn.textContent=isLast?'See results →':'Next →';
+}
+
+function nextBonusQuestion(){
+  BQ.qIndex++;
+  if(BQ.qIndex>=BONUS_QUESTIONS.length) showBonusResults();
+  else renderBonusQuestion();
+}
+
+function showBonusResults(){
+  STATE.bonusResults.done=true; saveState(); updateResultsBadge();
+  const pct=Math.round((BQ.score/BONUS_QUESTIONS.length)*100);
+  let title='',msg='';
+  if(pct>=87){title='Exceptional!';msg='You have demonstrated mastery of paraphrasing. Your synonym recognition and structural awareness are excellent.';}
+  else if(pct>=70){title='Very good!';msg='Strong performance. Review the questions you missed — focus on whether the paraphrase changes the meaning or adds new information.';}
+  else if(pct>=50){title='Good effort!';msg='Solid foundation. Keep practising synonym substitution and sentence transformation techniques.';}
+  else{title='Keep at it!';msg='Paraphrasing is a skill that improves with regular practice. Focus on learning synonyms for common IELTS vocabulary groups.';}
+  const wrap=document.getElementById('bonusWrap');
+  wrap.innerHTML=`
+    <div class="bonus-results-card">
+      <div class="cat-end-ring" style="border-color:#6d28d9;box-shadow:0 0 0 12px #f5f3ff;margin:0 auto 20px">
+        <div style="font-family:'Playfair Display',serif;font-size:28px;color:#6d28d9;font-weight:700">${BQ.score}/${BONUS_QUESTIONS.length}</div>
+        <div style="font-size:11px;color:var(--ink3)">${pct}%</div>
+      </div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px">${title}</h2>
+      <p style="color:var(--ink2);line-height:1.7;max-width:420px;margin:0 auto 24px">${msg}</p>
+      <div class="cat-end-stats" style="margin-bottom:24px">
+        <div class="ces-box"><div class="ces-n">${BQ.score}</div><div class="ces-l">Correct</div></div>
+        <div class="ces-box"><div class="ces-n">${BONUS_QUESTIONS.length-BQ.score}</div><div class="ces-l">Incorrect</div></div>
+        <div class="ces-box"><div class="ces-n">${pct}%</div><div class="ces-l">Accuracy</div></div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-primary" onclick="showPage('results')">View detailed review →</button>
+        <button class="btn btn-ghost" onclick="buildBonusPage()">Try again</button>
+      </div>
+    </div>
+    <div class="bonus-results-section">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)">Question Review</h3>
+      ${BONUS_QUESTIONS.map((q,i)=>{
+        const qr=STATE.bonusResults.questions.find(r=>r.qIdx===i);
+        const correct=qr?qr.correct:false;
+        return `<div class="bonus-rev-card">
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
+            <div class="rev-dot ${correct?'full':'none'}" style="margin-top:5px;flex-shrink:0"></div>
+            <div class="bonus-rev-q">Q${i+1}. ${q.q}</div>
+          </div>
+          <div class="bonus-rev-answer"><span style="color:var(--accent);flex-shrink:0">✓</span><span>${q.answer}</span></div>
+          <div class="bonus-rev-exp">${q.explanation}</div>
+          <div class="bonus-rev-syns">${(q.synonyms||[]).map(s=>`<span class="syn-pair">${s}</span>`).join('')}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+/* ════════════════════════════════════════════
+   UTILS
+════════════════════════════════════════════ */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+
+/* ── INIT ── */
+showPage('home');
+</script>
+</body>
+</html>
